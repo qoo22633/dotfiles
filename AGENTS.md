@@ -12,6 +12,7 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
 | `docs/nvim.md` | Neovim 設定の詳細（プラグイン一覧・キーマップ・重複キー・LSP） |
 | `docs/troubleshooting.md` | よくある問題と対処 |
 | `migrations/README.md` | 端末間の移行手順の書き方 |
+| `home/.pi/agent/AGENTS.md` | pi の全プロジェクト共通の指示（コードの書き方）。`~/.pi/agent/AGENTS.md` にリンクされる |
 
 ## プロジェクト概要
 
@@ -94,6 +95,7 @@ brew bundle check --global
 
 **Phase 5: pi ファイル**
 `home/.pi/agent/extensions/` 直下の extension（`*.ts`）と共通部品（`lib/`）を `~/.pi/agent/extensions/` に**項目単位**でリンク。
+`home/.pi/agent/AGENTS.md` を `~/.pi/agent/AGENTS.md` にリンク（pi が全プロジェクトで読む共通の指示）。
 `~/.pi/agent/` には `auth.json`（API キー・OAuth トークン）やセッションが同居するため、`home/` ループでは `.pi` をスキップしている。
 
 **safe_link() の動作:**

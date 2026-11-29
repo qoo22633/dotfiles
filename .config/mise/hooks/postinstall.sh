@@ -145,7 +145,7 @@ for f in "$DOTFILES_DIR/.claude/agents"/*.md; do
 done
 
 # ============================================================
-# pi の extension のシンボリックリンク
+# pi の extension と AGENTS.md のシンボリックリンク
 # ~/.pi/agent/ には認証情報（auth.json）やセッションが同居するためファイル単位でリンク
 # ============================================================
 log "=== pi ==="
@@ -155,6 +155,9 @@ mkdir -p "$HOME/.pi/agent/extensions"
 for f in "$DOTFILES_DIR/home/.pi/agent/extensions"/*; do
     [[ -e "$f" ]] && safe_link "$f" "$HOME/.pi/agent/extensions/$(basename "$f")"
 done
+
+# 全プロジェクト共通の指示（Claude Code の ~/.claude/CLAUDE.md に当たるもの）
+safe_link "$DOTFILES_DIR/home/.pi/agent/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
 
 # ============================================================
 # herdr 設定ファイルのシンボリックリンク

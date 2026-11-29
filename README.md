@@ -18,7 +18,7 @@ git clone git@github.com:qoo22633/dotfiles.git ~/dotfiles
 - `dotfiles/home/.claude/statusline-command.sh` → `~/.claude/statusline-command.sh` のシンボリックリンク作成
 - `dotfiles/home/.claude/hooks/daily-log.sh` → `~/.claude/hooks/daily-log.sh` のシンボリックリンク作成と、`~/.claude/settings.json` への SessionEnd フック登録（`CLAUDE_DAILY_LOG_VAULT` を設定した個人PCだけ。デイリーノートへ作業ログを追記）
 - `dotfiles/.claude/commands/*.md` / `agents/*.md` → `~/.claude/` のシンボリックリンク作成（ファイル単位）
-- `dotfiles/home/.pi/agent/extensions/*` → `~/.pi/agent/extensions/` のシンボリックリンク作成（項目単位。`auth.json` やセッションと同居するため）
+- `dotfiles/home/.pi/agent/extensions/*` / `AGENTS.md` → `~/.pi/agent/` のシンボリックリンク作成（項目単位。`auth.json` やセッションと同居するため）
 - `dotfiles/.config/herdr/config.toml` → `~/.config/herdr/config.toml` のシンボリックリンク作成（ランタイムデータと同居するため）
 - `herdr integration install claude` を実行
 - 既存ファイルは `~/.dotfiles_backup/<timestamp>/` にバックアップ
@@ -61,7 +61,9 @@ dotfiles/
 │   ├── .claude/
 │   │   ├── statusline-command.sh  # 全PC共通のステータスライン表示スクリプト
 │   │   └── hooks/daily-log.sh     # SessionEnd でデイリーノートに作業ログを追記
-│   └── .pi/agent/extensions/      # pi の extension（statusline, quota-router など）
+│   └── .pi/agent/
+│       ├── AGENTS.md              # pi の全プロジェクト共通の指示（コードの書き方）
+│       └── extensions/            # pi の extension（statusline, quota-router など）
 ├── .claude/           # Claude Code 設定
 │   ├── commands/      # カスタムコマンド（/create-pr, /difit, /dotfiles-migrate など）
 │   └── agents/        # カスタムエージェント
