@@ -65,7 +65,9 @@ dotfiles/
 ├── .claude/           # Claude Code 設定
 │   ├── commands/      # カスタムコマンド（/create-pr, /difit, /dotfiles-migrate など）
 │   └── agents/        # カスタムエージェント
+├── docs/              # 設定の詳細ドキュメント（zsh, nvim, トラブルシューティング）
 ├── migrations/        # 端末間の移行手順（/dotfiles-migrate で適用）
+├── AGENTS.md          # AI エージェント向けガイド（CLAUDE.md はこれを読み込むだけ）
 ├── Brewfile           # mise Registry にないツールと GUI アプリ
 └── bootstrap.sh       # 初期セットアップ（mise 設定のリンク + mise install）
 ```
