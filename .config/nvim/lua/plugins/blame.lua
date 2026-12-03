@@ -26,14 +26,14 @@ return {
     -- git_browser.lua が "origin" をハードコードしているため、
     -- origin → upstream の順でフォールバックするカスタム実装で o を上書きする
     local function build_commit_url(remote_url, hash)
+      -- scheme・ユーザー名・末尾の .git を外して host[:port]/owner/repo か host:owner/repo にそろえる
+      local url = remote_url:gsub("%.git$", ""):gsub("^%w+://", ""):gsub("^[^@/]+@", "")
       local host, owner, repo
       for _, pat in ipairs({
-        "git@([^:]+):([^/]+)/(.+)%.git",
-        "https?://([^/]+)/([^/]+)/(.+)%.git",
-        "https?://([^/]+)/([^/]+)/([^/%.]+)",
-        "git@([^:]+):([^/]+)/([^/%.]+)",
+        "^([^/:]+)[:%d]*/([^/]+)/([^/]+)$", -- ssh://git@host[:port]/o/r, https://host/o/r
+        "^([^:]+):([^/]+)/([^/]+)$", -- git@host:o/r
       }) do
-        host, owner, repo = remote_url:match(pat)
+        host, owner, repo = url:match(pat)
         if host then break end
       end
       if not host then return nil end
