@@ -41,3 +41,4 @@ migrations/YYYY-MM-DD-<kebab-case-summary>.md
 | 2026-12-05 | [pi に pi-reload-self を導入](2026-12-05-install-pi-reload-self.md) |
 | 2026-12-05 | [pi の利用率ベースのモデル切り替えを廃止](2026-12-05-remove-pi-quota-router.md) |
 | 2026-12-05 | [GPT をメイン、Go の DeepSeek を子と切替先にする](2026-12-05-pi-model-fallback.md) |
+| 2026-12-05 | [Pi の変更前に既存パッケージを確認する skill を導入](2026-12-05-pi-plugin-first-skill.md) |
