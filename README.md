@@ -88,4 +88,13 @@ dotfiles/
 
 ## ローカル固有設定
 
-- `~/.zshrc.local` に記述（git 管理外）
+- シェル設定は `~/.zshrc.local` に記述（git 管理外）
+- AeroSpace の `option + i` で起動するアプリは `~/.aerospace-terminal` に記述（git 管理外）。ファイルがない場合や空の場合は Ghostty を起動する。
+
+この端末だけ Rex に変更するには、次のコマンドを実行する。仕事用PCでは設定不要。
+
+```bash
+printf 'Rex\n' > ~/.aerospace-terminal
+```
+
+Ghostty に戻すには、`~/.aerospace-terminal` の内容を `Ghostty` に変更する。
