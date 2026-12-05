@@ -44,3 +44,4 @@ migrations/YYYY-MM-DD-<kebab-case-summary>.md
 | 2026-12-05 | [Pi の変更前に既存パッケージを確認する skill を導入](2026-12-05-pi-plugin-first-skill.md) |
 | 2026-12-05 | [Google 公式の gcloud skill を Pi に追加](2026-12-05-gcloud-skill.md) |
 | 2026-12-05 | [Worktrunk 公式 skill を Pi に追加](2026-12-05-worktrunk-skill.md) |
+| 2026-12-05 | [Pi に @nicknisi/pi-artifacts を追加](2026-12-05-install-pi-artifacts.md) |
