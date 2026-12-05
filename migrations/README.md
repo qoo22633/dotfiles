@@ -39,3 +39,5 @@ migrations/YYYY-MM-DD-<kebab-case-summary>.md
 | 2026-11-21 | [pi（コーディングエージェント）の導入とフッターのリンク](2026-11-21-pi-statusline.md) |
 | 2026-12-05 | [pi に pi-vim を導入](2026-12-05-install-pi-vim.md) |
 | 2026-12-05 | [pi に pi-reload-self を導入](2026-12-05-install-pi-reload-self.md) |
+| 2026-12-05 | [pi の利用率ベースのモデル切り替えを廃止](2026-12-05-remove-pi-quota-router.md) |
+| 2026-12-05 | [GPT をメイン、Go の DeepSeek を子と切替先にする](2026-12-05-pi-model-fallback.md) |

@@ -63,7 +63,7 @@ dotfiles/
 │   │   └── hooks/daily-log.sh     # SessionEnd でデイリーノートに作業ログを追記
 │   └── .pi/agent/
 │       ├── AGENTS.md              # pi の全プロジェクト共通の指示（コードの書き方）
-│       └── extensions/            # pi の extension（statusline, quota-router など）
+│       └── extensions/            # pi の extension（statusline など）
 ├── .claude/           # Claude Code 設定
 │   ├── commands/      # カスタムコマンド（/create-pr, /difit, /dotfiles-migrate など）
 │   └── agents/        # カスタムエージェント

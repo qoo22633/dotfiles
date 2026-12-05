@@ -40,3 +40,9 @@
   - 外から来る型（生成された型・API のレスポンス）が null 許容でも、入口で既定値に揃えてから内側に渡す
   - `null` と `undefined` と空文字の扱いも、入口で揃える
 
+## Pi のモデル分担
+
+- メインは Codex の契約枠を使う。利用制限エラー（429）が出たら `pi-model-fallback` が Go の DeepSeek Flash に切り替える。
+- 子エージェントを起動するときは `model: "opencode-go/deepseek-v4.1-flash"` を明示する。省略・`auto`・`inherit-parent` は親の GPT を継承するため使わない。
+- Go の枠も使い切った場合は停止して知らせる。DeepSeek の直接APIや別の従量課金先には自動で切り替えない。
+

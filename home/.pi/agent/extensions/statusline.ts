@@ -2,16 +2,16 @@
  * Claude Code のステータスライン（home/.claude/statusline-command.sh）と同じ見た目のフッター。
  *
  *   📂 ~/repo │ 🌿 main +12 -3
- *   🧠 ███░░░░░░░░░░░░ 21% │ 💪 (router) auto → deepseek-v4-pro (high)
+ *   🧠 ███░░░░░░░░░░░░ 21% │ 💪 (opencode-go) deepseek-v4.1-flash (high)
  *   🕐 █░░░░░░░░░░░░░░ 7% resets in 2h 35m │ 📅 ░░░░░░░░░░░░░░░ 1% resets in 4d 6h
  *   （extension のステータス。billion-context-pi など）
  *
- * `→` の後ろは、virtual model（quota-router.ts）を選んでいるときに直近の応答を返したモデル。
+ * `→` の後ろは、virtual model を選んでいるときに直近の応答を返したモデル。
  */
 
 import type { ExtensionAPI, ExtensionContext, Theme } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth } from "@earendil-works/pi-tui";
-import { type CodexRateLimits, type RateLimitWindow, currentPercent, parseCodexRateLimitsEvent, readCachedRateLimits } from "./lib/codex-rate-limits.ts";
+import { type CodexRateLimits, type RateLimitWindow, currentPercent, parseCodexRateLimitsEvent, readCachedRateLimits, writeCachedRateLimits } from "./lib/codex-rate-limits.ts";
 
 const BAR_CELLS = 15;
 const WARNING_PERCENT = 70;
@@ -166,6 +166,7 @@ export default function (pi: ExtensionAPI) {
 		const parsed = parseCodexRateLimitsEvent(event.data);
 		if (!parsed) return;
 		rateLimits = parsed;
+		writeCachedRateLimits(parsed);
 		requestRender();
 	});
 }
