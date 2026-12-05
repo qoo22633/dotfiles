@@ -45,3 +45,5 @@ migrations/YYYY-MM-DD-<kebab-case-summary>.md
 | 2026-12-05 | [Google 公式の gcloud skill を Pi に追加](2026-12-05-gcloud-skill.md) |
 | 2026-12-05 | [Worktrunk 公式 skill を Pi に追加](2026-12-05-worktrunk-skill.md) |
 | 2026-12-05 | [Pi に @nicknisi/pi-artifacts を追加](2026-12-05-install-pi-artifacts.md) |
+| 2026-12-05 | [Terraform CLI を mise で使う](2026-12-05-install-terraform.md) |
+| 2026-12-05 | [HashiCorp 公式の terraform-style-guide skill を Pi に追加](2026-12-05-terraform-style-guide-skill.md) |
