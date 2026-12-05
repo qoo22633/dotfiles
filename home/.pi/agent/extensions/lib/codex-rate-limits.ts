@@ -55,11 +55,6 @@ export function currentPercent(window: RateLimitWindow | null, nowSeconds: numbe
 	return window.resetAt > nowSeconds ? window.usedPercent : 0;
 }
 
-export function isNearLimit(limits: CodexRateLimits | null, nowSeconds: number, thresholdPercent: number): boolean {
-	if (!limits) return false;
-	return [limits.fiveHour, limits.weekly].some((window) => (currentPercent(window, nowSeconds) ?? 0) >= thresholdPercent);
-}
-
 function cachePath(): string {
 	const cacheHome = process.env.XDG_CACHE_HOME || join(homedir(), ".cache");
 	return join(cacheHome, "pi", "codex-rate-limits.json");

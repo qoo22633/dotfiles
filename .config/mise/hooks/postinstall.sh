@@ -145,7 +145,7 @@ for f in "$DOTFILES_DIR/.claude/agents"/*.md; do
 done
 
 # ============================================================
-# pi の extension と AGENTS.md のシンボリックリンク
+# pi の extension・skill・AGENTS.md のシンボリックリンク
 # ~/.pi/agent/ には認証情報（auth.json）やセッションが同居するためファイル単位でリンク
 # ============================================================
 log "=== pi ==="
@@ -154,6 +154,11 @@ mkdir -p "$HOME/.pi/agent/extensions"
 # extension 本体（*.ts）と、それらが import する共通部品（lib/）をリンクする
 for f in "$DOTFILES_DIR/home/.pi/agent/extensions"/*; do
     [[ -e "$f" ]] && safe_link "$f" "$HOME/.pi/agent/extensions/$(basename "$f")"
+done
+
+# パッケージ由来の skill と共存するため、自作 skill ごとにリンクする
+for skill_dir in "$DOTFILES_DIR/home/.pi/agent/skills"/*/; do
+    [[ -f "${skill_dir}SKILL.md" ]] && safe_link "${skill_dir%/}" "$HOME/.pi/agent/skills/$(basename "$skill_dir")"
 done
 
 # 全プロジェクト共通の指示（Claude Code の ~/.claude/CLAUDE.md に当たるもの）
