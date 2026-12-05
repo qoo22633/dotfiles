@@ -4,6 +4,7 @@
  *   📂 ~/repo │ 🌿 main +12 -3
  *   🧠 ███░░░░░░░░░░░░ 21% │ 💪 (opencode-go) deepseek-v4.1-flash (high)
  *   🕐 █░░░░░░░░░░░░░░ 7% resets in 2h 35m │ 📅 ░░░░░░░░░░░░░░░ 1% resets in 4d 6h
+ *   ⏳ ███░░░░░░░░░░░░ 23% resets in 3h 25m │ 🗓️ █████░░░░░░░░░░ 30% resets in 4d 6h
  *   （extension のステータス。billion-context-pi など）
  *
  * `→` の後ろは、virtual model を選んでいるときに直近の応答を返したモデル。
@@ -12,11 +13,13 @@
 import type { ExtensionAPI, ExtensionContext, Theme } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth } from "@earendil-works/pi-tui";
 import { type CodexRateLimits, type RateLimitWindow, currentPercent, parseCodexRateLimitsEvent, readCachedRateLimits, writeCachedRateLimits } from "./lib/codex-rate-limits.ts";
+import { type GoUsageResult, type GoUsageWindow, fetchGoUsage } from "./lib/go-usage.ts";
 
 const BAR_CELLS = 15;
 const WARNING_PERCENT = 70;
 const ERROR_PERCENT = 90;
 const GIT_TIMEOUT_MS = 3000;
+const GO_REFRESH_INTERVAL_MS = 5 * 60_000;
 
 type GitChanges = { insertions: number; deletions: number };
 
@@ -36,12 +39,26 @@ function renderGauge(percent: number | null, theme: Theme): string {
 function renderRateLimit(window: RateLimitWindow | null, now: number, theme: Theme): string {
 	const gauge = renderGauge(currentPercent(window, now), theme);
 	if (!window || window.resetAt <= now) return gauge;
-	const totalMinutes = Math.ceil((window.resetAt - now) / 60);
+	return `${gauge} ${theme.fg("dim", `resets in ${formatResetTime(window.resetAt, now)}`)}`;
+}
+
+function formatResetTime(resetAt: number, now: number): string {
+	if (resetAt <= now) return "pending refresh";
+	const totalMinutes = Math.ceil((resetAt - now) / 60);
 	const days = Math.floor(totalMinutes / 1440);
 	const hours = Math.floor((totalMinutes % 1440) / 60);
 	const minutes = totalMinutes % 60;
-	const remaining = days > 0 ? `${days}d ${hours}h` : hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
-	return `${gauge} ${theme.fg("dim", `resets in ${remaining}`)}`;
+	if (days > 0) return `${days}d ${hours}h`;
+	if (hours > 0) return `${hours}h ${minutes}m`;
+	return `${minutes}m`;
+}
+
+function renderGoWindow(window: GoUsageWindow, now: number, theme: Theme): string {
+	const gauge = window.status === "rate-limited"
+		? theme.fg("error", `${renderBar(window.percent)} ${Math.round(window.percent)}%`)
+		: renderGauge(window.percent, theme);
+	const reset = window.resetAt > now ? `resets in ${formatResetTime(window.resetAt, now)}` : "pending refresh";
+	return `${gauge} ${theme.fg("dim", reset)}`;
 }
 
 function shortenHome(cwd: string): string {
@@ -109,9 +126,36 @@ export default function (pi: ExtensionAPI) {
 			const timer = setInterval(() => tui.requestRender(), 60_000);
 			timer.unref();
 
+			const controller = new AbortController();
+			let goState: GoUsageResult | { kind: "loading" } | { kind: "unconfigured" } = { kind: "loading" };
+			let isRefreshingGo = false;
+			async function refreshGoUsage(): Promise<void> {
+				if (isRefreshingGo || controller.signal.aborted) return;
+				isRefreshingGo = true;
+				try {
+					const apiKey = await ctx.modelRegistry.getApiKeyForProvider("opencode-go");
+					if (controller.signal.aborted) return;
+					goState = apiKey
+						? await fetchGoUsage({ apiKey, signal: controller.signal })
+						: { kind: "unconfigured" };
+				} catch {
+					// キー解決の例外にも認証情報が含まれうるので、理由は固定文字列にする。
+					goState = { kind: "error", reason: "authentication unavailable" };
+				} finally {
+					isRefreshingGo = false;
+					if (!controller.signal.aborted) tui.requestRender();
+				}
+			}
+			// メインが Codex でも、子エージェントが消費する Go の共有枠を監視する。
+			const goTimer = setInterval(() => { void refreshGoUsage(); }, GO_REFRESH_INTERVAL_MS);
+			goTimer.unref();
+			void refreshGoUsage();
+
 			return {
 				dispose() {
 					clearInterval(timer);
+					clearInterval(goTimer);
+					controller.abort();
 					unsubscribe();
 					requestRender = () => {};
 				},
@@ -135,6 +179,25 @@ export default function (pi: ExtensionAPI) {
 					const limits = `🕐 ${fiveHour} │ 📅 ${weekly}`;
 
 					const lines = [location, `${context} │ ${modelLabel}`, limits];
+					switch (goState.kind) {
+						case "ready": {
+							const usage = goState.usage;
+							lines.push(`⏳ ${renderGoWindow(usage.fiveHour, now, theme)} │ 🗓️ ${renderGoWindow(usage.weekly, now, theme)}`);
+							break;
+						}
+						case "loading":
+							lines.push(theme.fg("dim", "Go: loading…"));
+							break;
+						case "error":
+							lines.push(theme.fg("warning", `Go: unavailable (${goState.reason})`));
+							break;
+						case "unconfigured":
+							break;
+						default: {
+							const exhaustive: never = goState;
+							return exhaustive;
+						}
+					}
 
 					const statuses = [...footerData.getExtensionStatuses().entries()]
 						.sort(([a], [b]) => a.localeCompare(b))
