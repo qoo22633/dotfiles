@@ -76,7 +76,7 @@ alt-5 = 'workspace 5'
 # alt-a → yab起動に使用（なければ Arc）
 # alt-d → Dia起動に使用
 # alt-f → Figma起動に使用
-# alt-i → ターミナル起動に使用（既定は Ghostty）
+# alt-i → Rex起動に使用（なければ Ghostty）
 # alt-n → Notion起動に使用
 # alt-o → Obsidian起動に使用
 # alt-s → Slack起動に使用
@@ -105,7 +105,7 @@ alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 alt-a = 'exec-and-forget open -a yab || open -a Arc'
 alt-d = 'exec-and-forget open -a Dia'
 alt-f = 'exec-and-forget open -a Figma'
-alt-i = 'exec-and-forget /bin/bash "$HOME/.config/aerospace/open-terminal.sh"'
+alt-i = 'exec-and-forget open -a Rex || open -a Ghostty'
 alt-n = 'exec-and-forget open -a Notion'
 alt-o = 'exec-and-forget open -a Obsidian'
 alt-s = 'exec-and-forget open -a Slack'
