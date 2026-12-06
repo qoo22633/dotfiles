@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "enabled": true,
+  "autoRetry": true,
+  "rules": [
+    {
+      "fallback": {
+        "provider": "opencode-go",
+        "model": "deepseek-v4.1-flash"
+      },
+      "name": "codex-to-opencode-go",
+      "matchProviders": [
+        "openai-codex"
+      ],
+      "statuses": [
+        429
+      ],
+      "cooldownMs": 3900000
+    }
+  ]
+}

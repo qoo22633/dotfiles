@@ -97,6 +97,7 @@ brew bundle check --global
 `home/.pi/agent/extensions/` 直下の extension（`*.ts`）と共通部品（`lib/`）を `~/.pi/agent/extensions/` に**項目単位**でリンク。
 `home/.pi/agent/skills/` の各 skill を `~/.pi/agent/skills/<name>` にリンク（他の skill を残すため、skills 全体はリンクしない）。
 `home/.pi/agent/AGENTS.md` を `~/.pi/agent/AGENTS.md` にリンク（pi が全プロジェクトで読む共通の指示）。
+`home/.pi/agent/model-fallback/config.json` を `~/.pi/agent/model-fallback/config.json` にリンク（同じディレクトリの `state.json` は実行時に書き換わる端末固有データなのでリンクしない）。
 `~/.pi/agent/` には `auth.json`（API キー・OAuth トークン）やセッションが同居するため、`home/` ループでは `.pi` をスキップしている。
 
 **safe_link() の動作:**
