@@ -164,6 +164,11 @@ done
 # 全プロジェクト共通の指示（Claude Code の ~/.claude/CLAUDE.md に当たるもの）
 safe_link "$DOTFILES_DIR/home/.pi/agent/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
 
+# pi-model-fallback の設定。同じディレクトリの state.json は実行時に書き換わる
+# 端末固有のデータなのでリンクせず、config.json だけをファイル単位で管理する
+mkdir -p "$HOME/.pi/agent/model-fallback"
+safe_link "$DOTFILES_DIR/home/.pi/agent/model-fallback/config.json" "$HOME/.pi/agent/model-fallback/config.json"
+
 # ============================================================
 # herdr 設定ファイルのシンボリックリンク
 # ランタイムデータ（ソケット・ログ）と同居するためファイル単位で管理

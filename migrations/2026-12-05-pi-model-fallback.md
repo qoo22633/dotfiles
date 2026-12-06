@@ -22,21 +22,7 @@
    "defaultModel": "gpt-6.1-sol"
    ```
 
-3. `~/.pi/agent/model-fallback/config.json` を作成する。
-
-   ```json
-   {
-     "version": 1,
-     "enabled": true,
-     "autoRetry": true,
-     "rules": [{
-       "name": "codex-to-opencode-go",
-       "matchProviders": ["openai-codex"],
-       "statuses": [429],
-       "fallback": {"provider": "opencode-go", "model": "deepseek-v4.1-flash"}
-     }]
-   }
-   ```
+3. `~/.pi/agent/model-fallback/config.json` は dotfiles 管理になった（[dotfiles 管理へ移行](2026-12-06-pi-model-fallback-dotfiles.md)）。ここでは何も作成せず、`mise run link` で作られるリンクをそのまま使う。
 
 4. `~/.pi/acp.json` の `delegate.agents` で `researcher`、`reviewer`、`worker`、`planner`、`oracle` の `model` をすべて `opencode-go/deepseek-v4.1-flash` にする。他の設定は残す。
 5. `~/.pi/agent/pstack-models.md` の子エージェントの各役割を同じモデルにする。`pi models:` の `opus`、`fable`、`sonnet`、`haiku` もこのモデルに割り当てる。一般の Agent 呼び出しでもモデルを明示する。
@@ -54,7 +40,10 @@ assert (s['defaultProvider'], s['defaultModel']) == ('openai-codex', 'gpt-6.1-so
 assert 'npm:pi-model-fallback@0.6.2' in s['packages']
 c = json.loads((root / 'agent/model-fallback/config.json').read_text())
 assert c['enabled'] and c['autoRetry']
-assert c['rules'] == [{'name': 'codex-to-opencode-go', 'matchProviders': ['openai-codex'], 'statuses': [429], 'fallback': {'provider': 'opencode-go', 'model': 'deepseek-v4.1-flash'}}]
+assert c['rules'][0]['name'] == 'codex-to-opencode-go'
+assert c['rules'][0]['matchProviders'] == ['openai-codex']
+assert c['rules'][0]['statuses'] == [429]
+assert c['rules'][0]['fallback'] == {'provider': 'opencode-go', 'model': 'deepseek-v4.1-flash'}
 a = json.loads((root / 'acp.json').read_text())
 for name in ('researcher', 'reviewer', 'worker', 'planner', 'oracle'):
     assert a['delegate']['agents'][name]['model'] == 'opencode-go/deepseek-v4.1-flash'
