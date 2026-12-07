@@ -1,6 +1,6 @@
 # オープンな PR を fzf で選んで gh pr checkout する（zle ウィジェットとして ^O に割り当て）
 # 実行するコマンドはプロンプトに入れて accept-line する（出力が普通に見え、履歴にも残る）
-# 一覧で ^O を押すとその PR をブラウザで開く。fzf は閉じないので、続けて別の PR も開ける
+# 一覧で Enter を押すとその PR をブラウザで開いて閉じる。= を押すと checkout する
 local list sel
 if ! list=$(gh pr list --limit 100 \
     --json number,headRefName,author,title \
@@ -17,8 +17,9 @@ fi
 
 sel=$(print -r -- "$list" | fzf --height 40% --reverse \
   --delimiter '\t' --tabstop 4 \
-  --header 'Enter: checkout / ^O: ブラウザで開く' \
-  --bind 'ctrl-o:execute-silent(gh pr view {1} --web)' \
+  --header 'Enter: ブラウザで開く / =: checkout' \
+  --bind 'enter:execute-silent(gh pr view {1} --web)+abort' \
+  --bind '=:accept' \
   --preview 'gh pr view {1}' \
   --preview-window=right:50%:wrap)
 if [[ -n "$sel" ]]; then
