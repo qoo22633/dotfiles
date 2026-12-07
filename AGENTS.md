@@ -23,7 +23,7 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
 - **mise**: ツール・環境変数・エイリアス・セットアップの管理を集約（`.config/mise/`）
 - **Zsh**: シェル環境（mise、sheldon、fzf、zoxide、zeno使用）
 - **Neovim**: LazyVimベースの設定 + sidekick.nvim による AI CLI 統合
-- **Ghostty**: ターミナルエミュレータ
+- **Rex**: ターミナル（Homebrew cask `rex-app`）
 - **Git**: lazygitを使用
 
 ## 重要なファイル

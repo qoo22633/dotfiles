@@ -92,4 +92,4 @@ dotfiles/
 
 ## AeroSpace のターミナル起動
 
-`Option + I` は Rex を開く。Rex を開けない場合は Ghostty を開く。端末ごとの設定は不要。
+`Option + I` は Rex を開く。端末ごとの設定は不要。
