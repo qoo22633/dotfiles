@@ -31,4 +31,4 @@ brew "borders"  # ウィンドウボーダー（AeroSpace 連携）
 # Casks (GUI アプリ)
 # ============================================================
 cask "aerospace"   # タイリングウィンドウマネージャー
-cask "ghostty"     # ターミナルエミュレータ
+cask "rex-app"     # Rex: セッションが永続するターミナル（superlogical.com/rex、macOS 15+）
