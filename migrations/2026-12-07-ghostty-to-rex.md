@@ -36,4 +36,4 @@ brew list --cask ghostty >/dev/null 2>&1 && brew uninstall --cask ghostty
 ## 注意点・トラブルシュート
 
 - 公式サイトから dmg で手動インストール済みの場合、`rex-app` のインストールが「既に存在する」で失敗する。`/Applications/Rex.app` を削除してから手順を再実行する。
-- `--zap` は付けない。`.config/ghostty/` は dotfiles 管理のまま残す（Rex のバイナリが `.config/ghostty/config` を参照しているため）。
+- `--zap` は付けない。`.config/ghostty/` の削除は [2026-12-07-remove-ghostty-config.md](2026-12-07-remove-ghostty-config.md) で行う。

@@ -42,7 +42,6 @@ Claude Code で `/dotfiles-migrate` を実行すると、未適用のものだ�
 dotfiles/
 ├── .config/
 │   ├── nvim/          # Neovim (LazyVim)
-│   ├── ghostty/       # Ghostty ターミナル
 │   ├── lazygit/       # lazygit
 │   ├── sheldon/       # sheldon (zsh プラグインマネージャー)
 │   ├── aerospace/     # AeroSpace ウィンドウマネージャー
