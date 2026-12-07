@@ -40,6 +40,7 @@ migrations/YYYY-MM-DD-<kebab-case-summary>.md
 | 2026-12-05 | [pi に pi-vim を導入](2026-12-05-install-pi-vim.md) |
 | 2026-12-07 | [ターミナルを Ghostty から Rex に置き換える](2026-12-07-ghostty-to-rex.md) |
 | 2026-12-07 | [Ghostty の設定ディレクトリを削除する](2026-12-07-remove-ghostty-config.md) |
+| 2026-12-07 | [gwscli と sentry-cli を mise で使う](2026-12-07-install-gwscli-and-sentry-cli.md) |
 | 2026-12-05 | [pi に pi-reload-self を導入](2026-12-05-install-pi-reload-self.md) |
 | 2026-12-05 | [pi の利用率ベースのモデル切り替えを廃止](2026-12-05-remove-pi-quota-router.md) |
 | 2026-12-05 | [GPT をメイン、Go の DeepSeek を子と切替先にする](2026-12-05-pi-model-fallback.md) |
