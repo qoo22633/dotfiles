@@ -63,7 +63,7 @@ if (( $+commands[gh] )); then
   bindkey '^xr' gh-open-repo
 fi
 
-# PR を fzf で選んで checkout (Ctrl-O)
+# PR を fzf で選んでブラウザで開く / checkout (Ctrl-O)
 if (( $+commands[gh] && $+commands[fzf] )); then
   zle -N gh-pr-checkout-fzf
   bindkey '^O' gh-pr-checkout-fzf

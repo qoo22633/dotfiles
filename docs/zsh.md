@@ -39,7 +39,7 @@
 | `Ctrl-G` | ghq のリポジトリを fzf で選んで移動 | `ghq-fzf` |
 | `Ctrl-X p` | 今のブランチの PR をブラウザで開く | `gh-open-pr` |
 | `Ctrl-X r` | リポジトリのページをブラウザで開く | `gh-open-repo` |
-| `Ctrl-O` | PR を fzf で選んで checkout（一覧で `Ctrl-O` を押すとブラウザで開く） | `gh-pr-checkout-fzf` |
+| `Ctrl-O` | PR を fzf で選ぶ（一覧で `Enter` はブラウザで開く、`=` は checkout） | `gh-pr-checkout-fzf` |
 
 ## 自作関数（`.config/zsh/functions/`）
 
