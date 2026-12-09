@@ -65,7 +65,9 @@ mkdir -p "$HOME/.config"
 for src_dir in "$DOTFILES_DIR/.config"/*/; do
     [[ -d "$src_dir" ]] || continue
     tool_name="$(basename "$src_dir")"
-    [[ "$tool_name" == "herdr" ]] && continue  # herdr はファイル単位で管理
+    case "$tool_name" in
+        herdr|rex) continue ;;  # 設定ファイルだけを個別にリンク
+    esac
     safe_link "$src_dir" "$HOME/.config/$tool_name"
 done
 
@@ -176,6 +178,9 @@ safe_link "$DOTFILES_DIR/home/.pi/agent/model-fallback/config.json" "$HOME/.pi/a
 log "=== herdr config ==="
 mkdir -p "$HOME/.config/herdr"
 safe_link "$DOTFILES_DIR/.config/herdr/config.toml" "$HOME/.config/herdr/config.toml"
+
+log "=== Rex config ==="
+safe_link "$DOTFILES_DIR/.config/rex/init.lua" "${XDG_CONFIG_HOME:-$HOME/.config}/rex/init.lua"
 
 # ============================================================
 # herdr インテグレーションのインストール
