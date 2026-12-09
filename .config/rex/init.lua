@@ -6,10 +6,25 @@ if not config_home or config_home == "" then
   config_home = os.getenv("HOME") .. "/.config"
 end
 
-local github_panel = config_home .. "/rex/rex-extensions/github/rex-github.lua"
-local github_panel_file = io.open(github_panel, "r")
-if github_panel_file then
-  github_panel_file:close()
+local function has_config_file(path)
+  local file = io.open(path, "r")
+  if not file then return false end
+  file:close()
+  return true
+end
+
+local rex_config_dir = config_home .. "/rex"
+local github_panel = rex_config_dir .. "/rex-extensions/github/rex-github.lua"
+if has_config_file(github_panel) then
   dofile(github_panel)
   rex.bind("cmd+shift+g", "github_panel")
+end
+
+if has_config_file(rex_config_dir .. "/rexdiff.lua") then
+  require("rexdiff")
+end
+
+if has_config_file(rex_config_dir .. "/rex-worktrunk/init.lua") then
+  require("rex-worktrunk").setup{ picker = "native", base = false }
+  rex.bind("cmd+shift+b", "worktree")
 end
