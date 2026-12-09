@@ -81,6 +81,7 @@ brew bundle check --global
 **Phase 1: `~/.config/*`**
 `.config/` 以下のディレクトリを自動検出して `~/.config/<tool>` にリンク。
 新ツール追加時は `dotfiles/.config/<tool>/` を作成するだけでOK。
+herdr と Rex は例外。`config.toml` と `init.lua` だけをそれぞれファイル単位でリンクする。
 
 **Phase 2: `~/.*`（home dotfiles）**
 `home/` 以下のドットファイルをホームディレクトリにリンク。

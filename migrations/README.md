@@ -52,3 +52,5 @@ migrations/YYYY-MM-DD-<kebab-case-summary>.md
 | 2026-12-05 | [HashiCorp 公式の terraform-style-guide skill を Pi に追加](2026-12-05-terraform-style-guide-skill.md) |
 | 2026-12-09 | [Pi に pi-codex-provider を追加](2026-12-09-install-pi-codex-provider.md) |
 | 2026-12-09 | [Google Antigravity CLI を mise で使う](2026-12-09-install-antigravity-cli.md) |
+| 2026-12-09 | [Rex の設定を dotfiles で管理する](2026-12-09-manage-rex-config.md) |
+| 2026-12-09 | [Rex に GitHub パネルを追加する](2026-12-09-install-rex-github-panel.md) |
