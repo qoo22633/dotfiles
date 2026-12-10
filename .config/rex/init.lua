@@ -28,3 +28,7 @@ if has_config_file(rex_config_dir .. "/rex-worktrunk/init.lua") then
   require("rex-worktrunk").setup{ picker = "native", base = false }
   rex.bind("cmd+shift+b", "worktree")
 end
+
+if has_config_file(rex_config_dir .. "/rexweb/init.lua") then
+  require("rexweb").setup{ key = "alt+shift+cmd+b" }
+end
