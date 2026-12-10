@@ -12,7 +12,11 @@ Google Antigravity CLI（`agy`）を mise の標準ツールに追加した。
 
 ## 完了チェック
 
-`mise exec -- agy --version` がバージョンを表示すれば適用済み。
+```bash
+mise ls --installed antigravity-cli   # 期待: バージョンが表示される
+```
+
+`mise exec` は未インストールのツールを自動でインストールし、postinstall hook も走らせるため、完了チェックには使わない。
 
 ## 手順
 
