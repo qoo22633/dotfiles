@@ -55,3 +55,4 @@ migrations/YYYY-MM-DD-<kebab-case-summary>.md
 | 2026-12-09 | [Rex の設定を dotfiles で管理する](2026-12-09-manage-rex-config.md) |
 | 2026-12-09 | [Rex に GitHub パネルを追加する](2026-12-09-install-rex-github-panel.md) |
 | 2026-12-09 | [Rex に WebKit ブラウザペインを追加する](2026-12-09-install-rexweb.md) |
+| 2026-12-10 | [Pi に pi-advisor を追加する](2026-12-10-install-pi-advisor.md) |
