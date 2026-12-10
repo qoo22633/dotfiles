@@ -99,4 +99,11 @@ Rex の設定は [`.config/rex/init.lua`](.config/rex/init.lua) を編集する�
 変更後は `rex config check` で検証し、Rex サーバーが動いている端末で `rex config reload` を実行する。
 設定できる項目は [Rex の設定ファイル](https://www.superlogical.com/rex/docs/customize/config) を参照。
 
-[Rex GitHub パネル](migrations/2026-12-09-install-rex-github-panel.md)を入れた端末では、`Cmd+Shift+G` で作業中のリポジトリの PR・Issue 一覧を開閉できる。
+Rex の拡張機能のショートカットは `Option+Cmd` にそろえている。インストール済みの拡張機能だけ使える。
+
+| キー | 動作 |
+|---|---|
+| `Option+Cmd+B` | [ブラウザペインを開く](migrations/2026-12-09-install-rexweb.md) |
+| `Option+Cmd+G` | [GitHub の PR・Issue 一覧を開閉する](migrations/2026-12-09-install-rex-github-panel.md) |
+| `Option+Cmd+R` | [差分ペインを開閉する](migrations/2026-12-09-install-rexdiff.md) |
+| `Option+Cmd+W` | [Worktree の候補を表示する](migrations/2026-12-09-install-rex-worktrunk.md) |

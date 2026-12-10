@@ -17,18 +17,20 @@ local rex_config_dir = config_home .. "/rex"
 local github_panel = rex_config_dir .. "/rex-extensions/github/rex-github.lua"
 if has_config_file(github_panel) then
   dofile(github_panel)
-  rex.bind("cmd+shift+g", "github_panel")
+  rex.bind("alt+cmd+g", "github_panel")
 end
 
 if has_config_file(rex_config_dir .. "/rexdiff.lua") then
   require("rexdiff")
+  rex.unbind("shift+cmd+r")
+  rex.bind("alt+cmd+r", "rexdiff_toggle")
 end
 
 if has_config_file(rex_config_dir .. "/rex-worktrunk/init.lua") then
   require("rex-worktrunk").setup{ picker = "native", base = false }
-  rex.bind("cmd+shift+b", "worktree")
+  rex.bind("alt+cmd+w", "worktree")
 end
 
 if has_config_file(rex_config_dir .. "/rexweb/init.lua") then
-  require("rexweb").setup{ key = "alt+shift+cmd+b" }
+  require("rexweb").setup{ key = "alt+cmd+b" }
 end

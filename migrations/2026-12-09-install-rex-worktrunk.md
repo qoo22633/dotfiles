@@ -10,10 +10,10 @@
 ## 完了チェック
 
 ```bash
-rex keymap | grep -E '^shift\+cmd\+b +worktree +'
+rex keymap | grep -E '^alt\+cmd\+w +worktree +'
 ```
 
-期待結果: `shift+cmd+b` に `worktree` が割り当てられている。
+期待結果: `alt+cmd+w` に `worktree` が割り当てられている。
 
 ## 手順
 
@@ -24,6 +24,6 @@ rex keymap | grep -E '^shift\+cmd\+b +worktree +'
    ```
 
 2. `rex config check` が成功したら `rex config reload` を実行する。読み込みとキー割り当ては `.config/rex/init.lua` に設定済み。
-3. Git リポジトリ内の Rex ペインで `Cmd+Shift+B` を押し、候補が表示されることを確認する。削除する場合はコマンドパレットの **Worktree: remove…** を使う。
+3. Git リポジトリ内の Rex ペインで `Option+Cmd+W` を押し、候補が表示されることを確認する。削除する場合はコマンドパレットの **Worktree: remove…** を使う。
 
 既存 worktree の切り替えは、対応する Rex のパレットから Remote Control なしで使える。作成や削除、または fzf 画面から別セッションを表示するときに Remote Control を求められたら、必要に応じて **Rex → Settings → Rex Server → Remote Control** を有効にする。

@@ -13,7 +13,7 @@
 rex keymap | grep -F github_panel
 ```
 
-期待結果: `shift+cmd+g` に `github_panel` が割り当てられている。
+期待結果: `alt+cmd+g` に `github_panel` が割り当てられている。
 
 ## 手順
 
@@ -25,6 +25,6 @@ rex keymap | grep -F github_panel
    ```
 
 2. `rex config check` でエラーがないことを確かめ、`rex config reload` を実行する。
-3. Rex で GitHub リポジトリを開き、`Cmd+Shift+G` で PR・Issue 一覧が開くことを確認する。
+3. Rex で GitHub リポジトリを開き、`Option+Cmd+G` で PR・Issue 一覧が開くことを確認する。
 
 `github/install.js` は実行しない。パネルの読み込みとキー割り当ては、dotfiles の `.config/rex/init.lua` に設定済み。クローンしていない端末ではパネルだけが無効になる。
