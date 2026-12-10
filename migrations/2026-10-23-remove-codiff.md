@@ -17,7 +17,7 @@
 以下がすべて期待どおりなら適用済み。手順は不要。
 
 ```bash
-brew list --cask codiff 2>&1 | grep -q "No such" && echo removed   # 期待: removed
+brew list --cask codiff >/dev/null 2>&1 && echo present || echo removed   # 期待: removed
 brew tap | grep -q nkzw-tech && echo tapped || echo untapped        # 期待: untapped
 ```
 
