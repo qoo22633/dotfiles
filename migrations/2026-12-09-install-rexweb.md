@@ -14,7 +14,7 @@ rexweb doctor
 rex keymap | grep -F rexweb_open
 ```
 
-期待結果は、doctor が成功し、Option+Shift+Cmd+B に `rexweb_open` が割り当てられていること。
+期待結果は、doctor が成功し、Option+Cmd+B に `rexweb_open` が割り当てられていること。
 
 ## 手順
 
@@ -31,4 +31,4 @@ rex keymap | grep -F rexweb_open
    rex config check && rex config reload
    ```
 
-3. 完了チェックを実行し、Rex のターミナルペインで Option+Shift+Cmd+B を押してブラウザペインが開くことを確認する。コマンドパレットの **Open Browser Pane** や `rexweb open example.com` からも開ける。
+3. 完了チェックを実行し、Rex のターミナルペインで Option+Cmd+B を押してブラウザペインが開くことを確認する。コマンドパレットの **Open Browser Pane** や `rexweb open example.com` からも開ける。

@@ -15,7 +15,7 @@ rexdiff --version
 rex keymap | grep -F rexdiff_toggle
 ```
 
-期待結果: バージョンが表示され、`shift+cmd+r` に `rexdiff_toggle` が割り当てられている。
+期待結果: バージョンが表示され、`alt+cmd+r` に `rexdiff_toggle` が割り当てられている。
 
 ## 手順
 
@@ -40,4 +40,4 @@ rex keymap | grep -F rexdiff_toggle
    ```
 
 2. `rexdiff install` を実行する。dotfiles の `init.lua` に読み込み行があるため、インストーラーはそのファイルを書き換えない。
-3. `rex config check` と完了チェックを実行する。Rex で Git リポジトリ内のペインを選び、`Cmd+Shift+R` で差分ペインが開くことを確認する。
+3. `rex config check` が成功したら `rex config reload` を実行し、完了チェックを実行する。Rex で Git リポジトリ内のペインを選び、`Option+Cmd+R` で差分ペインが開くことを確認する。
