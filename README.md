@@ -107,3 +107,6 @@ Rex の拡張機能のショートカットは `Option+Cmd` にそろえてい�
 | `Option+Cmd+G` | [GitHub の PR・Issue 一覧を開閉する](migrations/2026-12-09-install-rex-github-panel.md) |
 | `Option+Cmd+R` | [差分ペインを開閉する](migrations/2026-12-09-install-rexdiff.md) |
 | `Option+Cmd+W` | [Worktree の候補を表示する](migrations/2026-12-09-install-rex-worktrunk.md) |
+| `Option+Cmd+Y` | ローカルの Mac でクリップボードのテキストを Neovim のフローティングペインに開く |
+
+LLM の回答の一部を Markdown のままコピーするには、Pi または Claude Code で `/copy` を実行し、`Option+Cmd+Y` を押す。Neovim で `v` または `V` で範囲を選び、`y` でクリップボードにコピーする。閉じるには `:q` を実行する。

@@ -1,6 +1,31 @@
 rex.bind("cmd+up", "client.scroll.page_up")
 rex.bind("cmd+down", "client.scroll.page_down")
 
+rex.action{
+  name = "clipboard_markdown",
+  title = "Open Clipboard as Markdown in Neovim",
+  run = function()
+    local layer, err = rex.session.new_layer{
+      bounds = { 0.1, 0.1, 0.8, 0.8 },
+      focus = true,
+      layout = rex.layout.block{
+        flavor = "com.superlogical.terminal.shell",
+        label = "Clipboard Markdown",
+        options = {
+          command = { "zsh", "-o", "pipefail", "-c", [[
+            pbpaste | nvim -u NONE -i NONE -n -R \
+              -c 'setlocal buftype=nofile filetype=markdown nomodifiable nomodified' \
+              -c 'set clipboard=unnamedplus' -
+          ]] },
+        },
+      },
+    }
+    if err then error(err, 0) end
+    return layer
+  end,
+}
+rex.bind("alt+cmd+y", "clipboard_markdown")
+
 local config_home = os.getenv("XDG_CONFIG_HOME")
 if not config_home or config_home == "" then
   config_home = os.getenv("HOME") .. "/.config"
