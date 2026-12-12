@@ -3,3 +3,4 @@
 
 [tools]
 pi = "latest" # ターミナルのコーディングエージェント（pi-coding-agent）
+antigravity-cli = "latest" # Google Antigravity CLI（コマンドは agy）
