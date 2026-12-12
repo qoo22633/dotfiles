@@ -14,6 +14,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Rex 拡張（Pure Lua モジュールを flake.lock でバージョン固定して home-manager で配置）
+    rex-extensions = {
+      url = "github:luongnv89/rex-extensions";
+      flake = false;
+    };
+    rex-worktrunk = {
+      url = "github:haxybaxy/rex-worktrunk";
+      flake = false;
+    };
+
     # 端末固有・非公開の設定（ユーザー名、社用 email、追加モジュール等）。
     # この public リポジトリにはダミー（./nix/local-example）だけを持ち、
     # 実適用時は scripts/nix-switch.sh が ~/.config/dotfiles-local を --override-input で注入する。

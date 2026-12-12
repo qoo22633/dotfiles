@@ -32,6 +32,15 @@
   # デイリーノートへの作業ログ追記フック（社用端末 work-macbook には配置しない）
   home.file.".claude/hooks/daily-log.sh".source = self + "/home/.claude/hooks/daily-log.sh";
 
+  # yab ブラウザ CLI ラッパー（yab.app が入っていれば使える）
+  home.file.".local/bin/yab" = {
+    executable = true;
+    text = ''
+      #!/bin/sh
+      YAB_CLI=1 exec "/Applications/yab.app/Contents/MacOS/yab" "$@"
+    '';
+  };
+
   # ~/.claude/settings.json は Claude Code 自身が書き換えるためリンクせず、
   # SessionEnd フックだけ jq で冪等に追加する。
   home.activation.registerClaudeDailyLogHook = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

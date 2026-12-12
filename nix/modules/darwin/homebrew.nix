@@ -22,6 +22,7 @@
     casks = [
       "aerospace"
       "rex-app"
+      "gcloud-cli"
       "google-chrome"
       "notion"
       "obsidian"
