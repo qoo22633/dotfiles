@@ -34,8 +34,8 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
 - `scripts/nix-switch.sh`: `~/.config/dotfiles-local/flake.nix` を `--override-input local` で注入して `darwin-rebuild` を実行するラッパー（`mise run nix-switch` からも呼べる）
 - `nix/local-example/flake.nix`: 端末ローカル非公開設定のテンプレート
 - `nix/modules/darwin/`: `base.nix`, `defaults.nix`, `homebrew.nix`, `laptop.nix`, `desktop.nix`
-- `nix/modules/home/`: `base.nix`, `packages.nix`, `git.nix`, `zsh/`, `dotfiles.nix`, `agents.nix`, `profiles/{private,work}.nix`
-- `.config/mise/config.toml`: mise 管理ツール（言語ランタイム & 最新 AI CLI）
+- `nix/modules/home/`: `base.nix`, `packages.nix`, `git.nix`, `zsh/`, `dotfiles.nix`, `agents.nix`, `pi.nix`, `profiles/{private,work}.nix`
+- `.config/mise/config.toml` / `config.private.toml`: mise 管理ツール（言語ランタイム & 最新 AI CLI。`MISE_ENV` で `private` / `work` 分離）
 - `.config/nvim/lua/plugins/sidekick.lua`: Neovim から AI CLI（Claude）を開く設定
 - `bootstrap.sh`: 新規マシンの初期セットアップ
 
@@ -63,7 +63,7 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
   - `~/.config/{aerospace,borders,lazygit,sheldon,worktrunk,zeno,zsh/functions,zsh-abbr}`
   - `~/.config/rex/init.lua`（ファイル単位）
   - Claude Code: `~/.claude/statusline-command.sh`, `~/.claude/commands/*.md`, `~/.claude/agents/*.md`（自動検出してファイル単位）。`private` プロファイルのみ `~/.claude/hooks/daily-log.sh` と `~/.claude/settings.json` の `SessionEnd` フック登録（`home.activation` + `jq`）を有効化。
-  - pi: `~/.pi/agent/AGENTS.md`, `~/.pi/agent/model-fallback/config.json`, `~/.pi/agent/extensions/*`（項目単位）, `~/.pi/agent/skills/<name>`（`SKILL.md` を持つ自作スキル単位）。
+  - pi（`private` プロファイルのみ・`nix/modules/home/pi.nix`）: `~/.pi/agent/AGENTS.md`, `~/.pi/agent/model-fallback/config.json`, `~/.pi/agent/extensions/*`（項目単位）, `~/.pi/agent/skills/<name>`（`SKILL.md` を持つ自作スキル単位）。本体は `.config/mise/config.private.toml` で管理。
 
 > **Flakes の注意点**: Nix Flakes は git に追跡されているファイルのみ評価する。新規ファイルを追加したら `git add` してから `nix-switch` を実行すること。
 
