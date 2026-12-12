@@ -8,104 +8,64 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
 |---|---|
 | `AGENTS.md` | このファイル。構成・リンク処理・運用ルール・禁止操作 |
 | `README.md` | 人間向けのセットアップ手順とディレクトリ構成 |
+| `docs/nix.md` | Nix (`nix-darwin` + `home-manager`) の構成・導入手順・端末別管理 |
 | `docs/zsh.md` | Zsh 設定の詳細（読み込み順・キーバインド・自作関数・プラグイン・略語） |
 | `docs/nvim.md` | Neovim 設定の詳細（プラグイン一覧・キーマップ・重複キー・LSP） |
-| `docs/nix.md` | Nix (`nix-darwin`) の構成・導入手順・端末別管理 |
 | `docs/troubleshooting.md` | よくある問題と対処 |
 | `migrations/README.md` | 端末間の移行手順の書き方 |
 | `home/.pi/agent/AGENTS.md` | pi の全プロジェクト共通の指示（コードの書き方）。`~/.pi/agent/AGENTS.md` にリンクされる |
 
 ## プロジェクト概要
 
-個人的な開発環境設定を管理するdotfilesプロジェクトです。
+個人的な開発環境設定を管理する dotfiles プロジェクトです。**public リポジトリ**のため、社用ユーザー名・社用 email・社内固有ツール・Vault パスなどの非公開情報はコミットせず、端末ローカル（`~/.config/dotfiles-local/flake.nix`）に分離しています。
 
 ## 主要コンポーネント
 
-- **mise**: ツール・環境変数・エイリアス・セットアップの管理を集約（`.config/mise/`）
-- **Zsh**: シェル環境（mise、sheldon、fzf、zoxide、zeno使用）
-- **Neovim**: LazyVimベースの設定 + sidekick.nvim による AI CLI 統合
+- **Nix (`nix-darwin` + `home-manager`)**: macOS 設定・Homebrew Cask・安定 CLI・Zsh・Git・dotfiles 配置・端末別プロファイル（`private-macbook` / `work-macbook` / `private-macmini`）
+- **mise**: プロジェクト別言語ランタイムと更新の速い AI 系・独自配布 CLI（`.config/mise/config.toml`）
+- **Zsh**: シェル環境（`nix/modules/home/zsh/`、sheldon、fzf、zoxide、zeno）
+- **Neovim**: LazyVim ベースの設定 + sidekick.nvim による AI CLI 統合（`.config/nvim/`）
 - **Rex**: ターミナル（Homebrew cask `rex-app`）
-- **Git**: lazygitを使用
+- **Git**: `home-manager` で `programs.git` + `programs.delta` を管理、lazygit を使用
 
 ## 重要なファイル
 
-- `home/.zshenv`: 全シェル共通の環境変数（mise shims の PATH 追加）
-- `home/.zshrc`: Zsh設定（条件付きツール読み込み）
+- `flake.nix` / `flake.lock`: `nix-darwin` + `home-manager` のエントリと依存バージョン固定
+- `scripts/nix-switch.sh`: `~/.config/dotfiles-local/flake.nix` を `--override-input local` で注入して `darwin-rebuild` を実行するラッパー（`mise run nix-switch` からも呼べる）
+- `nix/local-example/flake.nix`: 端末ローカル非公開設定のテンプレート
+- `nix/modules/darwin/`: `base.nix`, `defaults.nix`, `homebrew.nix`, `laptop.nix`, `desktop.nix`
+- `nix/modules/home/`: `base.nix`, `packages.nix`, `git.nix`, `zsh/`, `dotfiles.nix`, `agents.nix`, `profiles/{private,work}.nix`
+- `.config/mise/config.toml`: mise 管理ツール（言語ランタイム & 最新 AI CLI）
 - `.config/nvim/lua/plugins/sidekick.lua`: Neovim から AI CLI（Claude）を開く設定
-- `.config/mise/config.toml`: mise 設定（`[tools]` `[env]` `[shell_alias]` `[hooks]`）
-- `.config/mise/hooks/postinstall.sh`: `mise install` 後に走るリンク作成スクリプト（旧 install.sh）
-- `bootstrap.sh`: 新規マシンの初期セットアップ（`~/.config/mise` をリンクして `mise install`）
-- `Brewfile`: mise Registry にないツールと GUI アプリ（`~/.Brewfile` にリンク）
+- `bootstrap.sh`: 新規マシンの初期セットアップ
 
-## mise によるツール管理
+## Nix と mise の使い分け（判断ルール）
 
-CLI ツール・環境変数・エイリアス・セットアップは `.config/mise/config.toml` に集約している
-（`~/.config/mise` は dotfiles の `.config/mise` へのシンボリックリンク）。
+ツールや設定を追加するときは、以下の 3 層で配置先を決める。
 
-- `[tools]`: CLI ツール（mise Registry にあるもの）と `npm:` バックエンドのグローバルパッケージ
-- `[env]`: 環境変数と PATH 追加（`_.path`）。`.zshrc` には書かない
-- `[shell_alias]`: エイリアス。`.zsh_aliases` は廃止
-- `tasks/`: File Tasks（`mise run <name>`）。`#MISE description=...` で説明を書く
-- `[hooks] postinstall`: `mise install` 後に `hooks/postinstall.sh` を実行（`experimental = true` が必要）
+1. **OS 設定・GUI アプリ** → `nix/modules/darwin/`（`system.defaults` / `homebrew.casks`）
+   - `homebrew.onActivation.cleanup = "none"` を維持する（社用 PC で業務固有の brew パッケージを削除しないため）。
+2. **普段使いの安定 CLI・Zsh・Git・env / alias・dotfiles 配置・端末差分** → `nix/modules/home/`
+   - `nixpkgs` にある安定した CLI は `nix/modules/home/packages.nix` に追加する。
+   - `private` / `work` で公開してよい差分は `nix/modules/home/profiles/{private,work}.nix` に書く。
+   - 社用 email・ユーザー名・Vault パスなどの非公開値は `~/.config/dotfiles-local/flake.nix` に書く。
+3. **プロジェクトで版が変わる言語ランタイム & 更新が激しい最新ツール / nixpkgs 外** → `.config/mise/config.toml`
+   - 言語ランタイム（`node`, `python`, `go`, `ruby`, `terraform`）や AI 系 CLI（`pi`, `antigravity-cli`, `worktrunk`, `npm:difit`, `http:gwscli` 等）。
 
-```bash
-# 初回セットアップ
-brew install mise && ./bootstrap.sh
+## dotfiles リンク管理（home-manager）
 
-# ツール追加・更新後
-mise install
-mise run link   # リンクと Brewfile だけ再適用したいとき
-mise env        # 設定済みの環境変数を確認
-```
+すべての設定ファイル配置は `nix/modules/home/dotfiles.nix` と `nix/modules/home/agents.nix` が宣言的に行う。
 
-ツールを追加するときは、まず mise Registry にあるか確認し（`mise registry | grep <name>`）、あれば
-`config.toml` の `[tools]` に追加する。無いものだけ `Brewfile` に追加する。
+- **`mkOutOfStoreSymlink`（書き込み発生・相対パス依存）**:
+  - `~/.config/nvim`（`lazy-lock.json` の更新 + Lua 即時編集）
+  - `~/.config/mise`（`tasks/nix-switch` の相対パス解決 + `mise use -g`）
+- **Nix store 管理（`darwin-rebuild --rollback` で巻き戻し可能）**:
+  - `~/.config/{aerospace,borders,lazygit,sheldon,worktrunk,zeno,zsh/functions,zsh-abbr}`
+  - `~/.config/rex/init.lua`（ファイル単位）
+  - Claude Code: `~/.claude/statusline-command.sh`, `~/.claude/commands/*.md`, `~/.claude/agents/*.md`（自動検出してファイル単位）。`private` プロファイルのみ `~/.claude/hooks/daily-log.sh` と `~/.claude/settings.json` の `SessionEnd` フック登録（`home.activation` + `jq`）を有効化。
+  - pi: `~/.pi/agent/AGENTS.md`, `~/.pi/agent/model-fallback/config.json`, `~/.pi/agent/extensions/*`（項目単位）, `~/.pi/agent/skills/<name>`（`SKILL.md` を持つ自作スキル単位）。
 
-## Homebrew パッケージ管理（Brewfile）
-
-`Brewfile` には **mise Registry にないツールと GUI アプリ（cask）だけ**を置く。mise 自体もブートストラップ用に brew で入れる。
-
-**Brewfile は手書きで管理する。`brew bundle dump` による自動生成・上書きは行わない**
-（日本語コメントとセクション構成が失われ、`borders` が出力から脱落し、業務プロジェクト固有の
-パッケージが混入するため）。パッケージを追加するときは Brewfile を直接編集する。
-
-```bash
-brew bundle install --global   # postinstall hook からも実行される
-brew bundle check --global
-```
-
-## postinstall hook の仕組み
-
-`hooks/postinstall.sh` が `mise install` の後に走り、シンボリックリンクを作成して `brew bundle` を実行する。
-何度実行しても安全（冪等）。
-
-**Phase 1: `~/.config/*`**
-`.config/` 以下のディレクトリを自動検出して `~/.config/<tool>` にリンク。
-新ツール追加時は `dotfiles/.config/<tool>/` を作成するだけでOK。
-Rex は例外。`init.lua` だけをファイル単位でリンクする。
-
-**Phase 2: `~/.*`（home dotfiles）**
-`home/` 以下のドットファイルをホームディレクトリにリンク。
-`home/.config/` は `[[ "$base" == ".config" ]] && continue` で**明示的にスキップ**（Phase 1 で管理）。
-
-**Phase 3: Brewfile**
-`Brewfile` を `~/.Brewfile` にリンクし、`brew bundle install --global` を実行。
-
-**Phase 4: Claude Code ファイル**
-`.claude/commands/*.md` と `.claude/agents/*.md` を**ファイル単位**でリンク。
-`~/.claude/` はランタイムデータを含むため、ディレクトリ丸ごとはリンクしない。
-
-**Phase 5: pi ファイル**
-`home/.pi/agent/extensions/` 直下の extension（`*.ts`）と共通部品（`lib/`）を `~/.pi/agent/extensions/` に**項目単位**でリンク。
-`home/.pi/agent/skills/` の各 skill を `~/.pi/agent/skills/<name>` にリンク（他の skill を残すため、skills 全体はリンクしない）。
-`home/.pi/agent/AGENTS.md` を `~/.pi/agent/AGENTS.md` にリンク（pi が全プロジェクトで読む共通の指示）。
-`home/.pi/agent/model-fallback/config.json` を `~/.pi/agent/model-fallback/config.json` にリンク（同じディレクトリの `state.json` は実行時に書き換わる端末固有データなのでリンクしない）。
-`~/.pi/agent/` には `auth.json`（API キー・OAuth トークン）やセッションが同居するため、`home/` ループでは `.pi` をスキップしている。
-
-**safe_link() の動作:**
-- 正しいリンクが既に存在 → 何もしない（`Already linked:`）
-- 既存ファイル/ディレクトリ/リンクがある → `~/.dotfiles_backup/<timestamp>/` にバックアップして置き換え
-- ソースが存在しない → スキップ（警告表示）
+> **Flakes の注意点**: Nix Flakes は git に追跡されているファイルのみ評価する。新規ファイルを追加したら `git add` してから `nix-switch` を実行すること。
 
 ## ⚠️ 重大インシデントの教訓（commit ba2c63a）
 
@@ -115,31 +75,17 @@ Rex は例外。`init.lua` だけをファイル単位でリンクする。
 
 1. **`~/.config/` をディレクトリ丸ごとシンボリックリンクしない**
    - `~/.config/` 配下には各ツールが自動生成したファイルが混在している
-   - 管理は常に `~/.config/<tool>/` 単位で行う
+   - 管理は常に `xdg.configFile."<tool>"` またはファイル単位（`xdg.configFile."rex/init.lua"`）で行う
 
-2. **`~/.claude/` をディレクトリ丸ごとシンボリックリンクしない**
-   - Claude Code のメモリ・プロジェクトキャッシュ・ランタイムデータが含まれる
-   - 管理は常にファイル単位（`commands/*.md`, `agents/*.md`）で行う
+2. **`~/.claude/` や `~/.pi/agent/` をディレクトリ丸ごとシンボリックリンクしない**
+   - 認証情報（`auth.json`）・メモリ・プロジェクトキャッシュ・ランタイムデータが含まれる
+   - 管理は常にファイル／項目単位（`commands/*.md`, `agents/*.md`, `extensions/*`, `skills/<name>`）で行う
 
 3. **`~/.config/` 配下で `rm -rf` や `mv` を使った破壊的操作をしない**
    - 既存リンクや他ツールの設定を巻き込む危険がある
 
-### postinstall.sh の防止策（現在のコード）
-
-```bash
-# home/ ループで .config を明示的にスキップ
-[[ "$base" == ".config" ]] && continue  # .config は別途 .config/*/ ループで管理
-
-# .config は個別ツールディレクトリ単位でリンク
-for src_dir in "$DOTFILES_DIR/.config"/*/; do
-    safe_link "$src_dir" "$HOME/.config/$tool_name"  # ~/.config 自体はリンクしない
-done
-
-# .claude はファイル単位でリンク
-for f in "$DOTFILES_DIR/.claude/commands"/*.md; do
-    safe_link "$f" "$HOME/.claude/commands/$(basename "$f")"
-done
-```
+4. **public リポジトリに非公開値（社用ユーザー名・社用 email・社内 URL・Vault パス等）をコミットしない**
+   - `flake.lock` の `local` input が常に `path:./nix/local-example` だけを指していることを確認する
 
 ## Neovim プラグイン管理（lazy-lock.json）
 
@@ -177,69 +123,64 @@ nvim -c 'Lazy restore'  # ロックファイルの内容を強制適用して同
 
 ### 新しいツールの設定を追加
 
-```bash
-mkdir .config/<tool>
-# 設定ファイルを配置
-mise run link  # 自動検出してリンク作成
-```
+1. `.config/<tool>/` に設定ファイルを配置
+2. `nix/modules/home/dotfiles.nix` にエントリを追加して `git add`
+3. `./scripts/nix-switch.sh build <host>` → `./scripts/nix-switch.sh <host>`
 
 ### CLI ツールの追加
 
-`.config/mise/config.toml` の `[tools]` に追記して `mise install`。
+- 安定 CLI（nixpkgs にある）: `nix/modules/home/packages.nix` に追記 → `./scripts/nix-switch.sh <host>`
+- 言語ランタイム・最新 AI CLI: `.config/mise/config.toml` に追記 → `mise install`
 
 ### 既存設定の変更
 
-dotfiles リポジトリ内のファイルを直接編集するだけでOK（シンボリックリンクなので即反映）。
-
-### リンクの再適用
-
-`mise run link`（または `mise install`）。何度実行しても安全。
+- `nvim` / `mise`: out-of-store symlink のため編集で即反映
+- その他の Nix 管理設定: 編集後に `./scripts/nix-switch.sh <host>`（または `mise run nix-switch <host>`）で反映
 
 ## テストコマンド
 
 ```bash
-# リンク作成の冪等動作確認（Already linked: が表示されればOK）
-mise run link
+# Flake 全ホストの評価チェック
+./scripts/nix-switch.sh check
+
+# OS へ反映せずビルドのみ検証
+./scripts/nix-switch.sh build private-macbook
+./scripts/nix-switch.sh build work-macbook
+./scripts/nix-switch.sh build private-macmini
+
+# 反映
+./scripts/nix-switch.sh <host>
 
 # シンボリックリンク確認
 ls -la ~/.config/ | grep '\->'
-ls -la ~ | grep '\->'
 ls -la ~/.claude/commands/ | grep '\->'
+ls -la ~/.pi/agent/ | grep '\->'
 
-# mise 設定リンク・Brewfile リンク確認
-ls -la ~/.config/mise ~/.Brewfile
+# flake.lock にローカルパスが混入していないか確認
+grep -n "/Users/" flake.lock || echo "clean"
 
 # mise 設定の確認
 mise ls
-mise env
-
-# Homebrew パッケージ一括インストール
-brew bundle install --global
-
-# Zsh設定確認
-source ~/.zshrc
 
 # 各ツール動作確認
-mise --version
-sheldon --version
-fzf --version
-zoxide --version
-echo "$ZENO_LOADED"   # 1 なら zeno が読み込まれている
+which nvim sheldon git delta mise   # /etc/profiles/per-user/<user>/bin/...
+which node pi                       # ~/.local/share/mise/shims/...
+echo "$ZENO_LOADED"                 # 1 なら zeno が読み込まれている
 ```
 
-## Zsh の設定ファイルの使い分け
+## Zsh の設定ファイルの使い分け（`nix/modules/home/zsh/`）
 
-| ファイル | 読まれるタイミング | 書くもの |
+| 定義場所 | 出力先 / 読まれるタイミング | 書くもの |
 |---|---|---|
-| `home/.zshenv` | **毎回**（非対話シェル・スクリプト・Claude Code の Bash ツール含む） | PATH など軽量な環境変数のみ |
-| `home/.zshrc` | 対話シェルのみ | 補完、プロンプト、`mise activate`、キーバインドなど（環境変数・エイリアスは mise の `[env]` `[shell_alias]`） |
+| `default.nix` (`envExtra`) + `home.sessionVariables` | `~/.zshenv`（**毎回**。非対話シェル・スクリプト・Claude Code の Bash ツール含む） | PATH（`mise shims` 優先）と軽量な環境変数のみ |
+| `default.nix` (`shellAliases` / `initContent`) + `aliases.nix` / `init.zsh` / `tools.zsh` / `keybinds.zsh` | `~/.zshrc`（対話シェルのみ） | エイリアス、関数 autoload、補完、vi モード、ツール初期化、キーバインド |
 
 - Claude Code の Bash ツールは非対話シェルのため `.zshrc` を読まない。
-  mise 管理のツール（`vercel` 等）が使えるよう、`.zshenv` で `~/.local/share/mise/shims` を PATH に追加している
-- `.zshenv` には重い処理（外部コマンド呼び出し）や標準出力への出力を書かない（全スクリプトの起動が遅くなる・出力が壊れる）
+  mise 管理のツール（`vercel` 等）が使えるよう、`envExtra` で `~/.local/share/mise/shims` を PATH の最優先に追加している
+- `envExtra` には重い処理（外部コマンド呼び出し）や標準出力への出力を書かない（全スクリプトの起動が遅くなる・出力が壊れる）
 
 ## 注意点
 
 - 各ツールは条件付きで読み込み（インストール済みの場合のみ）
-- ローカル固有設定は `~/.zshrc.local` で管理（git 管理外）
+- 端末ローカルの非公開設定は `~/.config/dotfiles-local/flake.nix`（および `~/.zshrc.local`）で管理（git 管理外）
 - `home/.config/` は git 管理外（`gcloud` クレデンシャル等を含む可能性があるため）

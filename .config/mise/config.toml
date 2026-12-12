@@ -1,11 +1,10 @@
 # mise グローバル設定（~/.config/mise -> dotfiles/.config/mise）
 # 役割分担:
 #   - プロジェクト別言語ランタイム・更新の速い AI 系 / 独自配布 CLI → ここ（mise）
-#   - 安定した CLI・環境変数・エイリアス・端末別差分 → Nix（nix/modules/home/）
+#   - 安定した CLI・環境変数・エイリアス・dotfiles 配置・端末別差分 → Nix（nix/modules/home/）
 #   - macOS 設定・GUI アプリ → nix-darwin（nix/modules/darwin/）
 
 [settings]
-experimental = true # [hooks] に必要
 idiomatic_version_file_enable_tools = ["ruby"] # 既定では .ruby-version を読まず、システムの Ruby 2.6 で動いてしまうため
 
 [tools]
@@ -34,6 +33,3 @@ platforms.linux-x64.url = "https://dl.google.com/workspace-cli/linux/gwscli"
 
 [task_config]
 dir = "{{ config_root }}/tasks"
-
-[hooks]
-postinstall = "bash ~/.config/mise/hooks/postinstall.sh"
