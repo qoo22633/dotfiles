@@ -5,7 +5,8 @@
 start-at-login = true
 
 after-login-command = []
-after-startup-command = ['exec-and-forget borders']
+# GUI アプリの PATH には Nix のパスが入らないため、nix-darwin が入れた borders を絶対パスで起動する
+after-startup-command = ['exec-and-forget /run/current-system/sw/bin/borders']
 
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
