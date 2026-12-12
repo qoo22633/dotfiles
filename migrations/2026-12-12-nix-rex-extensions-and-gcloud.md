@@ -66,3 +66,9 @@ readlink ~/.local/bin/yab         # 期待: /nix/store/...
 
 - `rexweb` は Swift による `RexWeb.app` のローカルビルドを伴うため、従来どおり `migrations/2026-12-09-install-rexweb.md` の手順で導入する。
 - `*.before-home-manager` に退避された旧ファイルが残っていれば、動作確認後に削除して問題ない。
+- 公式インストーラーで入れた旧 gcloud SDK（`~/google-cloud-sdk`）がある端末では、`~/.zshrc.local` の `~/google-cloud-sdk/path.zsh.inc` 読み込みが旧 SDK を PATH の先頭に入れ、cask 版より優先されてしまう。次のように切り替える。認証・構成は `~/.config/gcloud` にあるので引き継がれる。
+  1. `~/.zshrc.local` の `path.zsh.inc` / `completion.zsh.inc` の 2 行を、補完だけを読む 1 行に置き換える（`gcloud` / `bq` / `gsutil` は cask が `/opt/homebrew/bin` に置く）。
+     ```bash
+     if [ -f /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc ]; then . /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc; fi
+     ```
+  2. 新しいシェルで `which gcloud`（期待: `/opt/homebrew/bin/gcloud`）と `gcloud auth list` / `gcloud config list` が以前と同じことを確認してから、`rm -rf ~/google-cloud-sdk` する。

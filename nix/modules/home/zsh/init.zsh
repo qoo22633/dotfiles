@@ -4,6 +4,9 @@ fpath=(~/.config/zsh/functions $fpath)
 autoload -Uz y ghq-fzf vi-cursor-select gh-open-pr gh-open-repo gh-pr-checkout-fzf
 
 # ── 補完 ──
+# Homebrew で入れたツール（docker / colima / brew / aerospace / rex 等）の補完。
+# 旧 ~/.zprofile の brew shellenv が足していたもの。Nix 側の補完を優先するため末尾に追加する
+fpath+=(/opt/homebrew/share/zsh/site-functions(N-/))
 autoload -Uz compinit
 compinit
 
