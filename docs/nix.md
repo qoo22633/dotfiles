@@ -75,7 +75,7 @@ ln -s ~/ghq/github.com/<owner>/<private-repo>/<host> ~/.config/dotfiles-local
 mise install                                    # 言語ランタイムと最新 AI CLI を導入
 ```
 
-※ 上記 2〜3 をまとめて実行したい場合は `./bootstrap.sh <host>` も使えます。
+※ 新規 Mac で上記 1〜3（Homebrew・Determinate Nix 導入、初回 `/etc/*` 退避、`dotfiles-local` 確認、`nix-switch`、`MISE_ENV` 付き `mise install`、`rexdiff install`、Claude Code 導入）をまとめて実行したい場合は `./bootstrap.sh <host>` を使います。
 
 ## 日常の運用コマンド
 
