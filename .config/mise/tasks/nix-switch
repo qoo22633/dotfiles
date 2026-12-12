@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="nix-darwin の検証・適用を行う（例: mise run nix-switch private-macbook）"
+#MISE dir="{{env.HOME}}"
+exec bash "$(dirname "$(readlink -f "$0")")/../../../scripts/nix-switch.sh" "$@"

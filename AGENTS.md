@@ -10,6 +10,7 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
 | `README.md` | 人間向けのセットアップ手順とディレクトリ構成 |
 | `docs/zsh.md` | Zsh 設定の詳細（読み込み順・キーバインド・自作関数・プラグイン・略語） |
 | `docs/nvim.md` | Neovim 設定の詳細（プラグイン一覧・キーマップ・重複キー・LSP） |
+| `docs/nix.md` | Nix (`nix-darwin`) の構成・導入手順・端末別管理 |
 | `docs/troubleshooting.md` | よくある問題と対処 |
 | `migrations/README.md` | 端末間の移行手順の書き方 |
 | `home/.pi/agent/AGENTS.md` | pi の全プロジェクト共通の指示（コードの書き方）。`~/.pi/agent/AGENTS.md` にリンクされる |
