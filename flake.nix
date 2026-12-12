@@ -1,11 +1,16 @@
 {
-  description = "Personal macOS dotfiles managed with nix-darwin (and mise)";
+  description = "Personal macOS dotfiles managed with nix-darwin, home-manager, and mise";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -20,6 +25,7 @@
       self,
       nixpkgs,
       nix-darwin,
+      home-manager,
       local,
       ...
     }:
@@ -50,6 +56,30 @@
             ./nix/modules/darwin/${formFactor}.nix
             ./nix/hosts/${hostname}
             local.darwinModule
+
+            home-manager.darwinModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.backupFileExtension = "before-home-manager";
+              home-manager.extraSpecialArgs = {
+                inherit
+                  self
+                  inputs
+                  local
+                  hostname
+                  profile
+                  formFactor
+                  ;
+              };
+              home-manager.users.${local.username} = {
+                imports = [
+                  ./nix/modules/home/base.nix
+                  ./nix/modules/home/profiles/${profile}.nix
+                  local.homeModule
+                ];
+              };
+            }
           ];
         };
     in

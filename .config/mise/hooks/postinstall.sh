@@ -66,7 +66,7 @@ for src_dir in "$DOTFILES_DIR/.config"/*/; do
     [[ -d "$src_dir" ]] || continue
     tool_name="$(basename "$src_dir")"
     case "$tool_name" in
-        herdr|rex) continue ;;  # 設定ファイルだけを個別にリンク
+        herdr|rex|git) continue ;;  # herdr/rex はファイル単位管理、git は home-manager 管理
     esac
     safe_link "$src_dir" "$HOME/.config/$tool_name"
 done
@@ -83,6 +83,7 @@ for src_file in "$DOTFILES_DIR/home"/.*; do
     [[ "$base" == ".config" ]] && continue  # .config は別途 .config/*/ ループで管理
     [[ "$base" == ".claude" ]] && continue  # .claude は別途 Claude Code セクションでファイル単位管理
     [[ "$base" == ".pi" ]] && continue      # .pi は別途 pi セクションでファイル単位管理
+    [[ "$base" == ".gitconfig" || "$base" == ".zshrc" || "$base" == ".zshenv" ]] && continue  # home-manager 管理へ移行済み
     safe_link "$src_file" "$HOME/$base"
 done
 

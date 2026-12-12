@@ -6,8 +6,8 @@ macOS のシステム設定・Homebrew パッケージ・端末別構成を `nix
 
 | 層 | 担当 | 管理するもの |
 |---|---|---|
-| OS・GUI | `nix-darwin` | macOS `system.defaults`、Touch ID sudo、Homebrew Cask、ホスト差分 |
-| 安定 CLI・dotfiles | `home-manager`（Phase 2〜3 で導入予定） | 安定 CLI、env / alias、dotfiles 配置、`private` / `work` 切替 |
+| OS・GUI | `nix-darwin` | macOS `system.defaults`、Touch ID sudo、Homebrew Cask（`aerospace`, `rex-app`）、ホスト差分 |
+| 安定 CLI・シェル・Git | `home-manager` | 安定 CLI、Zsh、Git + delta、env / alias、`private` / `work` 切替 |
 | 動的ランタイム・最新 CLI | `mise` | 言語ランタイム（Node / Python / Go / Ruby / Terraform）、更新の速い AI 系 CLI |
 
 ## ホスト構成（2 軸のモジュール合成）
@@ -50,7 +50,7 @@ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix 
 ./scripts/nix-switch.sh init-local
 ```
 
-`~/.config/dotfiles-local/flake.nix` が現在のユーザー名 (`id -un`) で生成されます。必要に応じて `gitEmail` や `darwinModule`（端末固有の Cask 等）を編集します。
+`~/.config/dotfiles-local/flake.nix` が現在のユーザー名 (`id -un`) で生成されます。**適用前に `gitEmail` をこの端末用のメールアドレス（個人用 / 社用）に書き換えてください。** 必要に応じて `darwinModule`（端末固有の Cask）や `homeModule`（`CLAUDE_DAILY_LOG_VAULT`、社用固有の env / alias 等）も追記できます。
 
 ### 3. ビルド検証（OS へは未反映）
 
@@ -90,4 +90,4 @@ nix flake update
 
 - `nix/modules/darwin/base.nix` は Determinate Nix 前提で `nix.enable = false;` にしています。標準 Nix インストーラーを使う場合は `true` にしてください。
 - `nix/modules/darwin/homebrew.nix` は `onActivation.cleanup = "none";` にしており、社用 PC 等で手動導入した Homebrew パッケージを削除しません。
-- Phase 1 は既存の `mise` / `postinstall.sh` と完全共存します。Phase 2 以降で `home-manager` へ段階的に移行します。
+- Phase 2 では安定 CLI・Zsh・Git・env / alias を `home-manager` で管理し、その他の `.config/*` シンボリックリンクは既存 `postinstall.sh` と共存します（Phase 3 でリンク管理も移行予定）。
