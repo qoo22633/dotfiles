@@ -17,6 +17,7 @@ terraform = "latest"
 # 更新が速い・npm / 独自配布の CLI（nixpkgs 外や鮮度重視のもの）
 sentry-cli = "latest"
 "npm:difit" = "latest" # ローカルコードレビューUI
+"github:rednafi/rexdiff" = "latest" # Rex 用 diff ビューア
 worktrunk = "latest" # git worktree マネージャー（コマンドは wt）
 "npm:vercel" = "60.1.3"
 

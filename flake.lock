@@ -67,12 +67,46 @@
         "type": "github"
       }
     },
+    "rex-extensions": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796892667,
+        "narHash": "sha256-0TinnDOsXdmWRgJ5gsFUD09glTS3Fp5+iib8k+jvvi4=",
+        "owner": "luongnv89",
+        "repo": "rex-extensions",
+        "rev": "1b96a4df6f09261d2785d77cc6c26e463e4a6ba9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "luongnv89",
+        "repo": "rex-extensions",
+        "type": "github"
+      }
+    },
+    "rex-worktrunk": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796601098,
+        "narHash": "sha256-IfKske3prZcPVPG3bFFfMUn4Ra0Re5fWkzGKNNXAgms=",
+        "owner": "haxybaxy",
+        "repo": "rex-worktrunk",
+        "rev": "ebdaa8b7ed81f5a2837ea9b1a6d8e3181b22d165",
+        "type": "github"
+      },
+      "original": {
+        "owner": "haxybaxy",
+        "repo": "rex-worktrunk",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "local": "local",
         "nix-darwin": "nix-darwin",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "rex-extensions": "rex-extensions",
+        "rex-worktrunk": "rex-worktrunk"
       }
     }
   },

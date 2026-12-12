@@ -1,5 +1,6 @@
 {
   self,
+  inputs,
   config,
   local,
   ...
@@ -28,7 +29,10 @@ in
     "zsh/functions".source = self + "/.config/zsh/functions";
     "zsh-abbr".source = self + "/.config/zsh-abbr";
 
-    # Rex はランタイムデータと同居するため init.lua だけファイル単位で管理
+    # Rex はランタイムデータと同居するため設定と拡張をファイル／拡張単位で管理
     "rex/init.lua".source = self + "/.config/rex/init.lua";
+    "rex/rexdiff.lua".source = self + "/.config/rex/rexdiff.lua";
+    "rex/rex-extensions".source = inputs.rex-extensions;
+    "rex/rex-worktrunk".source = inputs.rex-worktrunk;
   };
 }
