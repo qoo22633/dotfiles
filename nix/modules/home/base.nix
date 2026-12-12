@@ -8,7 +8,7 @@
   imports = [
     ./packages.nix
     ./git.nix
-    ./zsh.nix
+    ./zsh
   ];
 
   home.username = local.username;
