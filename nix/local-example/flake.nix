@@ -9,6 +9,9 @@
     gitName = "Yudai Yamashita";
     gitEmail = "example@example.com";
 
+    # 既定の ~/ghq/github.com/qoo22633/dotfiles 以外に clone している場合のみ指定
+    # dotfilesDir = "/Users/yudai/dotfiles";
+
     # 端末固有の nix-darwin 追加設定（例: 社用・個人固有の Homebrew Cask など）
     darwinModule =
       { ... }:

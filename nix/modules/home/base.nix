@@ -9,6 +9,8 @@
     ./packages.nix
     ./git.nix
     ./zsh
+    ./dotfiles.nix
+    ./agents.nix
   ];
 
   home.username = local.username;
@@ -17,7 +19,7 @@
 
   xdg.enable = true;
 
-  # 全端末共通の環境変数（旧 .config/mise/config.toml の [env] から移行）
+  # 全端末共通の環境変数
   home.sessionVariables = {
     EDITOR = "nvim";
     VISUAL = "nvim";
@@ -29,26 +31,55 @@
     DENO_NO_PACKAGE_JSON = "1";
   };
 
-  # Phase 1 以前の postinstall.sh が作成した旧シンボリックリンクが
-  # home-manager の管理対象（~/.config/git/config, ~/.gitconfig）と衝突しないよう事前整理する。
+  # 旧 postinstall.sh が作成したシンボリックリンク（リンク先が */dotfiles/* のものだけ）を
+  # home-manager のリンク検証前に安全に解除し、*.before-home-manager の残骸を出さずに移行する。
   # 実体は dotfiles リポジトリ内に残るためデータ損失は起きない。
   home.activation.cleanupLegacyDotfilesLinks = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
-    if [ -L "$HOME/.config/git" ]; then
-      target="$(readlink "$HOME/.config/git")"
-      case "$target" in
-        */dotfiles/.config/git|*/dotfiles/.config/git/)
-          run rm "$HOME/.config/git"
-          ;;
-      esac
-    fi
+    unlink_if_dotfiles() {
+      local path="$1"
+      if [ -L "$path" ]; then
+        local target
+        target="$(readlink "$path")"
+        case "$target" in
+          */dotfiles/*)
+            run rm "$path"
+            ;;
+        esac
+      fi
+    }
 
-    if [ -L "$HOME/.gitconfig" ]; then
-      target="$(readlink "$HOME/.gitconfig")"
-      case "$target" in
-        */dotfiles/home/.gitconfig)
-          run rm "$HOME/.gitconfig"
-          ;;
-      esac
-    fi
+    for p in \
+      "$HOME/.Brewfile" \
+      "$HOME/.gitconfig" \
+      "$HOME/.config/git" \
+      "$HOME/.config/aerospace" \
+      "$HOME/.config/borders" \
+      "$HOME/.config/lazygit" \
+      "$HOME/.config/mise" \
+      "$HOME/.config/nvim" \
+      "$HOME/.config/sheldon" \
+      "$HOME/.config/worktrunk" \
+      "$HOME/.config/zeno" \
+      "$HOME/.config/zsh" \
+      "$HOME/.config/zsh-abbr" \
+      "$HOME/.config/rex/init.lua" \
+      "$HOME/.claude/statusline-command.sh" \
+      "$HOME/.claude/hooks/daily-log.sh" \
+      "$HOME/.pi/agent/AGENTS.md" \
+      "$HOME/.pi/agent/model-fallback/config.json"; do
+      unlink_if_dotfiles "$p"
+    done
+
+    for dir in \
+      "$HOME/.claude/commands" \
+      "$HOME/.claude/agents" \
+      "$HOME/.pi/agent/extensions" \
+      "$HOME/.pi/agent/skills"; do
+      if [ -d "$dir" ]; then
+        for entry in "$dir"/*; do
+          [ -L "$entry" ] && unlink_if_dotfiles "$entry"
+        done
+      fi
+    done
   '';
 }
