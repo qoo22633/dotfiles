@@ -69,8 +69,8 @@
 
 ## 略語とエイリアス
 
-- **略語（zsh-abbr）**: `.config/zsh-abbr/user-abbreviations`。入力中にその場で展開される（例: `g` → `git`、`gst` → `git status`、`c` → `claude`、`d` → `difit`）
-- **エイリアス（mise）**: `.config/mise/config.toml` の `[shell_alias]`（例: `ls` → `eza`、`cat` → `bat`、`gsp`、`dp`）
+- **略語（zsh-abbr）**: `.config/zsh-abbr/user-abbreviations`。入力中にその場で展開される（例: `g` → `git`、`gst` → `git status`、`c` → `claude`）
+- **エイリアス**: `nix/modules/home/zsh/aliases.nix`（例: `ls` → `eza`、`cat` → `bat`、`gsp`）
 - **スニペット（zeno）**: `.config/zeno/config.yml`（例: git の引数位置で `B` → 今のブランチ名）
 
 展開後のコマンドを履歴に残したいものは略語、関数のように振る舞わせたいものはエイリアスにしている。
