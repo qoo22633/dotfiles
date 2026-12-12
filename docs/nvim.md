@@ -14,8 +14,7 @@ LazyVim をベースにした設定。場所は `.config/nvim/`（`~/.config/nvi
 │   │   ├── options.lua     # localleader = ","、相対行番号を無効化
 │   │   ├── keymaps.lua     # Rails / Ruby / React 用のキーマップ
 │   │   └── autocmds.lua    # Ruby / ERB の filetype、Ruby の保存時フォーマット
-│   ├── plugins/            # 1 ファイル 1 テーマのプラグイン設定（下の表）
-│   └── utils/herdr.lua     # herdr のエージェントにファイルパスを送る処理
+│   └── plugins/            # 1 ファイル 1 テーマのプラグイン設定（下の表）
 └── scripts/rich-copy.swift # Slack 用リッチテキストコピー（pandoc と組み合わせて使う）
 ```
 
@@ -33,7 +32,6 @@ LazyVim をベースにした設定。場所は `.config/nvim/`（`~/.config/nvi
 |---|---|---|
 | `sidekick.lua` | folke/sidekick.nvim | AI CLI（Claude）を右側のターミナルで開く、NES（Next Edit Suggestions） |
 | `copilot.lua` | github/copilot.vim | Copilot の補完（NES の提供元） |
-| `herdr.lua` | snacks.nvim の terminal | herdr（エージェントマルチプレクサ）を開く・パスを送る |
 | `termite.lua` | ruicsh/termite.nvim | ターミナルのトグル |
 | `snacks.lua` | folke/snacks.nvim | picker で隠しファイルも表示する |
 | `blame.lua` | FabijanZulj/blame.nvim | git blame（コミットを開くとき origin → upstream の順で URL を探す） |
@@ -60,9 +58,6 @@ LazyVim をベースにした設定。場所は `.config/nvim/`（`~/.config/nvi
 | `<leader>cs`（ビジュアル） | 選択範囲を送る | `sidekick.lua` |
 | `<leader>ct` | カーソル位置（this）を送る | `sidekick.lua` |
 | `<leader>cp` | プロンプトを選んで送る | `sidekick.lua` |
-| `<leader>H` | herdr をフロートで開く | `herdr.lua` |
-| `<leader>zf` | ファイルパスを herdr のエージェントに送る | `herdr.lua` |
-| `<leader>zl`（ビジュアル） | ファイルパスと行範囲を herdr のエージェントに送る | `herdr.lua` |
 
 Sidekick のターミナルでは `Esc Esc` でターミナルモードを抜け、`q` で隠し、`Ctrl-N` で複数行プロンプト用の `sidekick://prompt` バッファを開く（`Enter` で送信）。
 

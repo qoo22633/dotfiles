@@ -1,35 +1,24 @@
 # mise グローバル設定（~/.config/mise -> dotfiles/.config/mise）
-# CLI ツール / 環境変数 / エイリアス / セットアップを mise に集約している。
-# Registry にないツール・GUI アプリだけ Brewfile に残す。
+# 役割分担:
+#   - プロジェクト別言語ランタイム・更新の速い AI 系 / 独自配布 CLI → ここ（mise）
+#   - 安定した CLI・環境変数・エイリアス・端末別差分 → Nix（nix/modules/home/）
+#   - macOS 設定・GUI アプリ → nix-darwin（nix/modules/darwin/）
 
 [settings]
 experimental = true # [hooks] に必要
 idiomatic_version_file_enable_tools = ["ruby"] # 既定では .ruby-version を読まず、システムの Ruby 2.6 で動いてしまうため
 
 [tools]
+# 言語ランタイム（プロジェクト単位の切り替えに mise を使う）
 node = "24.22.1" # "lts" だと新しい LTS が出た時点で未インストールの版に勝手に切り替わるため、版を固定
 python = "3.14"
 go = "latest"
 terraform = "latest"
-neovim = "latest"
-deno = "latest"
-sheldon = "latest"
-fzf = "latest"
-zoxide = "latest"
-atuin = "latest"
-yazi = "latest"
-bat = "latest"
-fd = "latest"
-eza = "latest"
-ripgrep = "latest"
-ghq = "latest"
-lazygit = "latest"
-gh = "latest"
+
+# 更新が速い・npm / 独自配布の CLI（nixpkgs 外や鮮度重視のもの）
 sentry-cli = "latest"
 "npm:difit" = "latest" # ローカルコードレビューUI
-herdr = "latest" # エージェントマルチプレクサ（複数のCoding Agentを管理）
 worktrunk = "latest" # git worktree マネージャー（コマンドは wt）
-pandoc = "latest" # Markdown → HTML 変換（nvim の <leader>ys で Slack 用リッチテキストコピー）
 "npm:vercel" = "60.1.3"
 pi = "latest" # ターミナルのコーディングエージェント（pi-coding-agent）
 antigravity-cli = "latest" # Google Antigravity CLI（コマンドは agy）
@@ -42,40 +31,6 @@ platforms.macos-arm64.url = "https://dl.google.com/workspace-cli/macos_silicon/g
 platforms.macos-x64.url = "https://dl.google.com/workspace-cli/macos_intel/gwscli"
 platforms.linux-arm64.url = "https://dl.google.com/workspace-cli/linux_arm64/gwscli"
 platforms.linux-x64.url = "https://dl.google.com/workspace-cli/linux/gwscli"
-
-[env]
-XDG_CONFIG_HOME = "{{env.HOME}}/.config"
-XDG_DATA_HOME = "{{env.HOME}}/.local/share"
-XDG_CACHE_HOME = "{{env.HOME}}/.cache"
-EDITOR = "nvim"
-VISUAL = "nvim"
-# zsh-abbr: ユーザー略語ファイル
-ABBR_USER_ABBREVIATIONS_FILE = "{{env.HOME}}/.config/zsh-abbr/user-abbreviations"
-# zeno: ファイルプレビューに bat を使用
-ZENO_GIT_CAT = "bat"
-# zeno: DenoがmacOSシステム証明書ストアを使用（SSL inspectionプロキシ対策）
-DENO_TLS_CA_STORE = "system"
-# zeno: Deno がカレントの package.json を拾い、プロジェクトの node_modules に依存をインストールするのを防ぐ
-DENO_NO_PACKAGE_JSON = "1"
-_.path = [
-  "{{env.HOME}}/.local/bin",  # Claude Code (native install)
-  "{{env.HOME}}/.cargo/bin",  # Rust cargo
-]
-
-[shell_alias]
-ls = "eza --icons --git"
-la = "eza -la --icons --git"
-ll = "eza -aahl --icons --git"
-ei = "eza --icons --git"
-ea = "eza -la --icons --git"
-ee = "eza -aahl --icons --git"
-et = 'eza -T -L 3 -a -I "node_modules|.git|.cache" --icons'
-cat = "bat"
-# origin/HEAD が未設定のリポジトリでは `git remote set-head origin --auto` が必要
-gsp = "git switch $(git symbolic-ref --short refs/remotes/origin/HEAD | sed 's@^origin/@@') && git pull --ff-only"
-
-# dp: PR 全体の差分（未コミット込み）。デフォルトブランチ側の進みを除くため merge-base と比較する
-dp = "difit . $(git merge-base HEAD origin/HEAD)"
 
 [task_config]
 dir = "{{ config_root }}/tasks"

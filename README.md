@@ -12,16 +12,14 @@ git clone git@github.com:qoo22633/dotfiles.git ~/dotfiles
 
 `mise install` 後に postinstall hook（`.config/mise/hooks/postinstall.sh`）が以下を自動で行います（何度実行しても安全）：
 
-- `dotfiles/.config/*` → `~/.config/*` のシンボリックリンク作成（ディレクトリ単位。herdr と Rex を除く）
+- `dotfiles/.config/*` → `~/.config/*` のシンボリックリンク作成（ディレクトリ単位。Rex と git を除く）
 - `dotfiles/home/.*` → `~/.*` のシンボリックリンク作成（`.config` / `.claude` / `.pi` は除き、下で個別に扱う）
 - `dotfiles/Brewfile` → `~/.Brewfile` のシンボリックリンク作成と `brew bundle install --global`
 - `dotfiles/home/.claude/statusline-command.sh` → `~/.claude/statusline-command.sh` のシンボリックリンク作成
 - `dotfiles/home/.claude/hooks/daily-log.sh` → `~/.claude/hooks/daily-log.sh` のシンボリックリンク作成と、`~/.claude/settings.json` への SessionEnd フック登録（`CLAUDE_DAILY_LOG_VAULT` を設定した個人PCだけ。デイリーノートへ作業ログを追記）
 - `dotfiles/.claude/commands/*.md` / `agents/*.md` → `~/.claude/` のシンボリックリンク作成（ファイル単位）
 - `dotfiles/home/.pi/agent/extensions/*` / `AGENTS.md` → `~/.pi/agent/` のシンボリックリンク作成（項目単位。`auth.json` やセッションと同居するため）
-- `dotfiles/.config/herdr/config.toml` → `~/.config/herdr/config.toml` のシンボリックリンク作成（ランタイムデータと同居するため）
 - `dotfiles/.config/rex/init.lua` → `${XDG_CONFIG_HOME:-$HOME/.config}/rex/init.lua` のシンボリックリンク作成
-- `herdr integration install claude` を実行
 - 既存ファイルは `~/.dotfiles_backup/<timestamp>/` にバックアップ
 
 リンクだけ再適用したいときは `mise run link`。
@@ -50,7 +48,6 @@ dotfiles/
 │   ├── git/           # git 設定（ignore ファイル等）
 │   ├── zeno/          # zeno.zsh (git fuzzy 補完・履歴検索)
 │   ├── zsh-abbr/      # zsh-abbr (略語展開)
-│   ├── herdr/         # herdr エージェントマルチプレクサ（config.toml のみ管理）
 │   ├── rex/           # Rex ターミナル（init.lua のみ管理）
 │   ├── worktrunk/     # worktrunk (git worktree 管理)
 │   ├── zsh/functions/ # zsh の自作関数（1 関数 1 ファイル、autoload）

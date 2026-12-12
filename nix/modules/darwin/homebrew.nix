@@ -1,7 +1,7 @@
 { ... }:
 {
-  # Homebrew 管理（Phase 1 では既存の Brewfile と内容を揃えている）
-  # Phase 2 で sheldon / borders 等を Nix へ移行したら、ここには GUI アプリ（casks）だけを残す。
+  # Homebrew 管理（GUI アプリ専用）
+  # CLI ツールは nix/modules/home/packages.nix（安定 CLI）と mise（ランタイム・最新 AI CLI）へ移行済み。
   homebrew = {
     enable = true;
 
@@ -15,12 +15,6 @@
 
     taps = [
       "nikitabobko/tap" # aerospace
-    ];
-
-    brews = [
-      "mise"
-      "git"
-      "openssl@3" # Phase 2 で sheldon を Nix 化したら削除予定
     ];
 
     casks = [
