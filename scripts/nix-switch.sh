@@ -20,6 +20,10 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 DOTFILES_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 LOCAL_DIR="${DOTFILES_LOCAL_DIR:-$HOME/.config/dotfiles-local}"
+# path: 入力はシンボリックリンクを受け付けないため、private リポジトリ等へのリンクなら実体のパスに解決する
+if [[ -d "$LOCAL_DIR" ]]; then
+  LOCAL_DIR="$(cd -P "$LOCAL_DIR" && pwd)"
+fi
 LOCAL_FLAKE="$LOCAL_DIR/flake.nix"
 EXAMPLE_FLAKE="$DOTFILES_DIR/nix/local-example/flake.nix"
 

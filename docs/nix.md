@@ -28,7 +28,8 @@ macOS のシステム設定・Homebrew Cask・安定 CLI・dotfiles 配置・端
 このリポジトリは public のため、**社用ユーザー名・社用 email・社用固有ツール・Vault パス** などの非公開値はコミットしません。
 
 - リポジトリ内にはダミーの `nix/local-example/flake.nix` のみを置く
-- 各端末の `~/.config/dotfiles-local/flake.nix`（git 管理外）に端末固有の値を置く
+- 各端末の `~/.config/dotfiles-local/flake.nix`（このリポジトリの git 管理外）に端末固有の値を置く
+- `~/.config/dotfiles-local` は、別の private リポジトリにあるホスト別ディレクトリへのシンボリックリンクにしてもよい（`nix-switch.sh` がリンクを実体のパスに解決する）。新しい Mac でも同じ設定を再現できる
 - `./scripts/nix-switch.sh` が `--override-input local path:$HOME/.config/dotfiles-local` を自動付与して適用する（`flake.lock` は書き換わらない）
 
 ## 新規 Mac のセットアップ手順
@@ -56,6 +57,15 @@ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix 
 ```
 
 `~/.config/dotfiles-local/flake.nix` が現在のユーザー名 (`id -un`) で生成されます。**適用前に `gitEmail` をこの端末用のメールアドレス（個人用 / 社用）に書き換えてください。** 必要に応じて `darwinModule`（端末固有の Cask）や `homeModule`（`CLAUDE_DAILY_LOG_VAULT`、社用固有の env / alias 等）も追記できます。
+
+端末ローカル設定を private リポジトリで管理している場合は、`init-local` の代わりに clone して自分のホストのディレクトリをリンクします。
+
+```bash
+ghq get <owner>/<private-repo>
+ln -s ~/ghq/github.com/<owner>/<private-repo>/<host> ~/.config/dotfiles-local
+```
+
+> **秘密情報は置かない**: `darwinModule` / `homeModule` に書いた値は `/nix/store` に入り、Mac の全ユーザーから読めます。トークン等は `~/.zshrc.local` に置いてください。
 
 ### 3. ビルド検証 → 適用 → `mise install`
 
