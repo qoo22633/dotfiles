@@ -17,9 +17,17 @@
       "nikitabobko/tap" # aerospace
     ];
 
+    # 全端末共通の GUI アプリ。端末固有のもの（社用だけのアプリ等）は
+    # ~/.config/dotfiles-local/flake.nix の darwinModule に homebrew.casks として書く。
     casks = [
       "aerospace"
       "rex-app"
+      "google-chrome"
+      "notion"
+      "obsidian"
+      "raycast"
+      "slack"
+      "tableplus"
     ];
   };
 }
