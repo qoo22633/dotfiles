@@ -34,11 +34,12 @@ git config user.email | grep -vq 'example@example.com' # 期待: 終了コード
 ./scripts/nix-switch.sh <host>
 ```
 
-3. mise 側に残っている移行済み CLI の旧インストールと shims を削除する（`deno` は zeno のバックグラウンドプロセスが使用中の場合があるため、shim の再生成で Nix 版へ切り替える）。
+3. mise 側に残っている移行済み CLI および廃止した `herdr` の旧インストールと shims を削除する（`deno` は zeno のバックグラウンドプロセスが使用中の場合があるため、shim の再生成で Nix 版へ切り替える）。
 
 ```bash
-mise uninstall neovim sheldon fzf zoxide atuin yazi bat fd eza ripgrep ghq lazygit gh pandoc || true
+mise uninstall neovim sheldon fzf zoxide atuin yazi bat fd eza ripgrep ghq lazygit gh pandoc herdr || true
 mise reshim --force
+rm -f ~/.config/herdr/config.toml
 ```
 
 4. 新しいターミナル（またはシェル）を開き直す。

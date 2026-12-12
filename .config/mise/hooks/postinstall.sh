@@ -66,7 +66,7 @@ for src_dir in "$DOTFILES_DIR/.config"/*/; do
     [[ -d "$src_dir" ]] || continue
     tool_name="$(basename "$src_dir")"
     case "$tool_name" in
-        herdr|rex|git) continue ;;  # herdr/rex はファイル単位管理、git は home-manager 管理
+        rex|git) continue ;;  # rex はファイル単位管理、git は home-manager 管理
     esac
     safe_link "$src_dir" "$HOME/.config/$tool_name"
 done
@@ -110,7 +110,7 @@ else
     log "Skip daily-log hook (CLAUDE_DAILY_LOG_VAULT is not set)"
 fi
 
-# settings.json は herdr などが書き換える端末固有のファイルなのでリンクせず、SessionEnd フックだけ冪等に足す
+# settings.json は Claude Code 等が書き換える端末固有のファイルなのでリンクせず、SessionEnd フックだけ冪等に足す
 register_session_end_hook() {
     local settings="$HOME/.claude/settings.json"
     local hook_command="$HOME/.claude/hooks/daily-log.sh"
@@ -172,29 +172,8 @@ safe_link "$DOTFILES_DIR/home/.pi/agent/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
 mkdir -p "$HOME/.pi/agent/model-fallback"
 safe_link "$DOTFILES_DIR/home/.pi/agent/model-fallback/config.json" "$HOME/.pi/agent/model-fallback/config.json"
 
-# ============================================================
-# herdr 設定ファイルのシンボリックリンク
-# ランタイムデータ（ソケット・ログ）と同居するためファイル単位で管理
-# ============================================================
-log "=== herdr config ==="
-mkdir -p "$HOME/.config/herdr"
-safe_link "$DOTFILES_DIR/.config/herdr/config.toml" "$HOME/.config/herdr/config.toml"
-
 log "=== Rex config ==="
 safe_link "$DOTFILES_DIR/.config/rex/init.lua" "${XDG_CONFIG_HOME:-$HOME/.config}/rex/init.lua"
-
-# ============================================================
-# herdr インテグレーションのインストール
-# herdr integration install は冪等（既に最新なら何もしない）
-# ============================================================
-log "=== herdr integrations ==="
-
-if ! command -v herdr &>/dev/null; then
-    warn "herdr not found. Skipping. Install via: mise install"
-else
-    herdr integration install claude
-    log "herdr integration: claude installed"
-fi
 
 # ============================================================
 # Homebrew（mise Registry にないツール・GUI アプリ）
