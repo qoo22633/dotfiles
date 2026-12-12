@@ -5,9 +5,29 @@
   ...
 }:
 {
+  imports = [
+    ../pi.nix
+  ];
+
   # 個人端末（private-macbook / private-macmini）共通の home-manager 設定。
   # Vault パスなどの非公開値は ~/.config/dotfiles-local/flake.nix の homeModule
   # （または ~/.zshrc.local）に置く。
+
+  # mise が ~/.config/mise/config.private.toml（pi 等）を追加読み込みするようにする
+  home.sessionVariables = {
+    MISE_ENV = "private";
+  };
+
+  # 個人端末固有の PATH・ログインシェル統合（Obsidian CLI / OrbStack）
+  programs.zsh = {
+    envExtra = lib.mkAfter ''
+      path+=("/Applications/Obsidian.app/Contents/MacOS"(N-/))
+    '';
+
+    profileExtra = ''
+      [ -f "$HOME/.orbstack/shell/init.zsh" ] && source "$HOME/.orbstack/shell/init.zsh" 2>/dev/null || :
+    '';
+  };
 
   # デイリーノートへの作業ログ追記フック（社用端末 work-macbook には配置しない）
   home.file.".claude/hooks/daily-log.sh".source = self + "/home/.claude/hooks/daily-log.sh";

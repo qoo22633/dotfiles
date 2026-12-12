@@ -19,7 +19,6 @@ sentry-cli = "latest"
 "npm:difit" = "latest" # ローカルコードレビューUI
 worktrunk = "latest" # git worktree マネージャー（コマンドは wt）
 "npm:vercel" = "60.1.3"
-pi = "latest" # ターミナルのコーディングエージェント（pi-coding-agent）
 antigravity-cli = "latest" # Google Antigravity CLI（コマンドは agy）
 
 # 公式 gwscli は Registry の対象外。配布 URL にバージョンがないため、更新は mise install --force http:gwscli。

@@ -23,13 +23,7 @@
         $path
         "/opt/homebrew/bin"(N-/)
         "/opt/homebrew/sbin"(N-/)
-        "/Applications/Obsidian.app/Contents/MacOS"(N-/)
       )
-    '';
-
-    # ~/.zprofile: ログインシェル固有のツール統合（存在するときだけ読む）
-    profileExtra = ''
-      [ -f "$HOME/.orbstack/shell/init.zsh" ] && source "$HOME/.orbstack/shell/init.zsh" 2>/dev/null || :
     '';
 
     shellAliases = import ./aliases.nix;

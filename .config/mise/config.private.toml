@@ -1,0 +1,5 @@
+# 個人端末（MISE_ENV=private）専用の mise ツール設定
+# nix/modules/home/profiles/private.nix で MISE_ENV="private" が設定されると自動で読み込まれる。
+
+[tools]
+pi = "latest" # ターミナルのコーディングエージェント（pi-coding-agent）

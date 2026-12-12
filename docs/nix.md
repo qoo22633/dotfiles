@@ -19,8 +19,8 @@ macOS のシステム設定・Homebrew Cask・安定 CLI・dotfiles 配置・端
 
 | ホスト名 | 用途 (`profile`) | 形態 (`formFactor`) | 主な違い |
 |---|---|---|---|
-| `private-macbook` | `private` | `laptop` | MacBook トラックパッド設定 + 個人用（`daily-log.sh` フック等） |
-| `work-macbook` | `work` | `laptop` | MacBook トラックパッド設定 + 社用（`DENO_TLS_CA_STORE = "system"` 等、`daily-log.sh` 無効） |
+| `private-macbook` | `private` | `laptop` | MacBook トラックパッド設定 + 個人用（`MISE_ENV=private`, `pi`, OrbStack, Obsidian CLI, `daily-log.sh` フック等） |
+| `work-macbook` | `work` | `laptop` | MacBook トラックパッド設定 + 社用（`MISE_ENV=work`, `DENO_TLS_CA_STORE = "system"` 等、`pi` / `daily-log.sh` 無効） |
 | `private-macmini` | `private` | `desktop` | 据え置き設定（トラックパッド設定なし） + 個人用 |
 
 ## 非公開値の扱い（public リポジトリ対応）
