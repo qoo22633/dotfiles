@@ -51,11 +51,10 @@ brew list --formula fzf >/dev/null 2>&1; echo $?   # 期待: 1（brew 版が無�
 mise env | grep -E 'EDITOR|XDG_CONFIG_HOME'   # 期待: 値が表示される
 zsh -ic 'command -v fzf bat eza nvim'         # 期待: すべて ~/.local/share/mise/ 配下
 zsh -ic 'alias ls'                            # 期待: eza --icons --git
-difit --version                               # 期待: バージョンが表示される
 ```
 
 ## 注意点・トラブルシュート
 
 - `[hooks]` と `[shell_alias]` は experimental / 新しい機能のため、mise が古いと無視される。`mise self-update` か `brew upgrade mise`
 - 一部ツールが Registry の名前と合わずインストールに失敗したら、`mise registry | grep <name>` で名前を確認し `config.toml` を直す
-- `npm-global-packages` は廃止（`[tools]` の `"npm:difit"` に移行）
+- `npm-global-packages` は廃止。当時 mise に移した `difit` は[後から削除](2026-12-13-remove-difit.md)した。

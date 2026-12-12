@@ -32,7 +32,7 @@ Claude Code で `/dotfiles-migrate` を実行すると、未適用のものだ�
 
 - **`nix-darwin`（`nix/modules/darwin/`）**: macOS `system.defaults`、Touch ID `sudo`、`jankyborders`、Homebrew Cask（`aerospace`, `rex-app`）、ノート / 据え置き差分
 - **`home-manager`（`nix/modules/home/`）**: 安定 CLI（`git`, `delta`, `mise`, `neovim`, `sheldon`, `fzf`, `zoxide`, `atuin`, `yazi`, `bat`, `fd`, `eza`, `ripgrep`, `ghq`, `lazygit`, `gh`, `pandoc`, `deno`, `jq`）、Zsh、Git、env / alias、dotfiles 配置、`private` / `work` プロファイル差分
-- **`mise`（`.config/mise/config.toml`）**: 言語ランタイム（`node`, `python`, `go`, `ruby`, `terraform`）と更新が速い AI 系・独自配布 CLI（`pi`, `antigravity-cli`, `worktrunk`, `difit`, `vercel`, `sentry-cli`, `gwscli`）
+- **`mise`（`.config/mise/config.toml`）**: 言語ランタイム（`node`, `python`, `go`, `ruby`, `terraform`）と更新が速い AI 系・独自配布 CLI（`pi`, `antigravity-cli`, `worktrunk`, `vercel`, `sentry-cli`, `gwscli`）
 
 ## ディレクトリ構成
 

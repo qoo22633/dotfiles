@@ -50,7 +50,7 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
    - `private` / `work` で公開してよい差分は `nix/modules/home/profiles/{private,work}.nix` に書く。
    - 社用 email・ユーザー名・Vault パスなどの非公開値は `~/.config/dotfiles-local/flake.nix` に書く。
 3. **プロジェクトで版が変わる言語ランタイム & 更新が激しい最新ツール / nixpkgs 外** → `.config/mise/config.toml`
-   - 言語ランタイム（`node`, `python`, `go`, `ruby`, `terraform`）や AI 系 CLI（`pi`, `antigravity-cli`, `worktrunk`, `npm:difit`, `http:gwscli` 等）。
+   - 言語ランタイム（`node`, `python`, `go`, `ruby`, `terraform`）や AI 系 CLI（`pi`, `antigravity-cli`, `worktrunk`, `http:gwscli` 等）。
 
 ## dotfiles リンク管理（home-manager）
 
