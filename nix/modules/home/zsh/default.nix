@@ -10,7 +10,7 @@
     enableCompletion = false;
 
     # ~/.zshenv: 非対話シェル（Claude Code の Bash ツール等）でも読まれる PATH 優先順位
-    # mise shims（プロジェクト別ランタイム & 最新 AI CLI） > ローカル bin > Nix > system
+    # mise shims（プロジェクト別ランタイム & 最新 AI CLI） > ローカル bin > Nix > system > Homebrew
     envExtra = ''
       typeset -U path
       path=(
@@ -21,7 +21,15 @@
         "/run/current-system/sw/bin"(N-/)
         "/nix/var/nix/profiles/default/bin"(N-/)
         $path
+        "/opt/homebrew/bin"(N-/)
+        "/opt/homebrew/sbin"(N-/)
+        "/Applications/Obsidian.app/Contents/MacOS"(N-/)
       )
+    '';
+
+    # ~/.zprofile: ログインシェル固有のツール統合（存在するときだけ読む）
+    profileExtra = ''
+      [ -f "$HOME/.orbstack/shell/init.zsh" ] && source "$HOME/.orbstack/shell/init.zsh" 2>/dev/null || :
     '';
 
     shellAliases = import ./aliases.nix;
