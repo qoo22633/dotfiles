@@ -4,10 +4,10 @@ set -euo pipefail
 # ============================================================
 # dotfiles bootstrap.sh
 #
-# 新規 Mac の初期セットアップ。
-# Homebrew / Determinate Nix を確認し、nix-darwin + home-manager の適用と
-# mise による言語ランタイム・AI CLI のインストールを順に実行する。
-# 何度実行しても安全。
+# まっさらな Mac からの初期セットアップ。
+# Homebrew / Determinate Nix の導入、初回 nix-darwin 向けの /etc 退避、
+# 端末ローカル設定の確認、nix-switch、MISE_ENV 付きの mise install、
+# rexdiff・Claude Code の導入までを冪等に実行する。
 #
 # 使い方:
 #   ./bootstrap.sh <host>
@@ -16,38 +16,106 @@ set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HOST="${1:-}"
+LOCAL_DIR="${DOTFILES_LOCAL_DIR:-$HOME/.config/dotfiles-local}"
 
-if [[ -z "$HOST" ]]; then
-  echo "Usage: ./bootstrap.sh <private-macbook|work-macbook|private-macmini>" >&2
-  exit 1
-fi
+log()  { echo "[bootstrap] $*"; }
+warn() { echo "[bootstrap] Warning: $*" >&2; }
+
+case "$HOST" in
+  private-macbook|private-macmini)
+    MISE_ENV_VALUE="private"
+    ;;
+  work-macbook)
+    MISE_ENV_VALUE="work"
+    ;;
+  *)
+    echo "Usage: ./bootstrap.sh <private-macbook|work-macbook|private-macmini>" >&2
+    exit 1
+    ;;
+esac
 
 # 1. Homebrew（GUI アプリの Cask 管理に nix-darwin が利用）
 if ! command -v brew >/dev/null 2>&1 && [[ ! -x /opt/homebrew/bin/brew ]]; then
-  echo "[bootstrap] Homebrew not found. Install Homebrew first:" >&2
-  echo '  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"' >&2
-  exit 1
+  log "Installing Homebrew..."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
 # 2. Determinate Nix
 if ! command -v nix >/dev/null 2>&1 && [[ ! -x /nix/var/nix/profiles/default/bin/nix ]]; then
-  echo "[bootstrap] Nix not found. Installing Determinate Nix..."
+  log "Installing Determinate Nix..."
   curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
 fi
 
-# 3. 端末ローカル設定（~/.config/dotfiles-local/flake.nix）
-"$DOTFILES_DIR/scripts/nix-switch.sh" init-local
-echo "[bootstrap] Make sure ~/.config/dotfiles-local/flake.nix has the right username and gitEmail."
-
-# 4. nix-darwin + home-manager 適用（macOS 設定・GUI Cask・安定 CLI・dotfiles 配置）
-"$DOTFILES_DIR/scripts/nix-switch.sh" "$HOST"
-
-# 5. mise による言語ランタイム・最新 AI CLI の導入
-export PATH="/etc/profiles/per-user/$(id -un)/bin:/run/current-system/sw/bin:$PATH"
-if command -v mise >/dev/null 2>&1; then
-  mise install
-else
-  echo "[bootstrap] Open a new terminal and run 'mise install'."
+# 3. 初回 nix-darwin 適用前に Determinate Nix が生成した /etc/* を安全に退避
+if ! command -v darwin-rebuild >/dev/null 2>&1 && [[ ! -x /run/current-system/sw/bin/darwin-rebuild ]]; then
+  for etc_file in /etc/bashrc /etc/zshenv /etc/zshrc; do
+    if [[ -f "$etc_file" && ! -L "$etc_file" && ! -e "${etc_file}.before-nix-darwin" ]]; then
+      log "Backing up ${etc_file} -> ${etc_file}.before-nix-darwin"
+      sudo mv "$etc_file" "${etc_file}.before-nix-darwin"
+    fi
+  done
 fi
 
-echo "[bootstrap] Done! Open a new terminal to load the updated environment."
+# 4. 端末ローカル設定（~/.config/dotfiles-local/flake.nix）の確認・準備
+if [[ ! -f "$LOCAL_DIR/flake.nix" ]]; then
+  sibling_local="$(dirname "$DOTFILES_DIR")/dotfiles-local/$HOST"
+  if [[ -f "$sibling_local/flake.nix" && ! -e "$LOCAL_DIR" ]]; then
+    mkdir -p "$(dirname "$LOCAL_DIR")"
+    ln -s "$sibling_local" "$LOCAL_DIR"
+    log "Linked local overrides: $LOCAL_DIR -> $sibling_local"
+  else
+    "$DOTFILES_DIR/scripts/nix-switch.sh" init-local
+    cat <<EOF
+
+[bootstrap] Local override file was created at: $LOCAL_DIR/flake.nix
+[bootstrap] Before continuing, either:
+  1. Edit $LOCAL_DIR/flake.nix (set gitEmail and machine-specific overrides), OR
+  2. Replace $LOCAL_DIR with a symlink to your private dotfiles-local/<host> repo.
+[bootstrap] Then re-run:
+  ./bootstrap.sh $HOST
+EOF
+    exit 0
+  fi
+fi
+
+# 5. nix-darwin + home-manager 適用（macOS 設定・GUI Cask・安定 CLI・dotfiles 配置）
+log "Applying nix-darwin + home-manager for '$HOST'..."
+"$DOTFILES_DIR/scripts/nix-switch.sh" "$HOST"
+
+# 6. mise による言語ランタイム・最新 AI CLI の導入（MISE_ENV を明示）
+USER_BIN="/etc/profiles/per-user/$(id -un)/bin"
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$USER_BIN:/run/current-system/sw/bin:$PATH"
+export MISE_ENV="$MISE_ENV_VALUE"
+
+if command -v mise >/dev/null 2>&1; then
+  log "Running 'mise install' (MISE_ENV=$MISE_ENV)..."
+  mise install
+  mise reshim
+else
+  warn "mise not found on PATH. Open a new terminal and run 'mise install'."
+fi
+
+# 7. rexdiff の Rex トグルアクションを配置（冪等）
+if command -v rexdiff >/dev/null 2>&1; then
+  log "Configuring rexdiff for Rex..."
+  rexdiff install
+fi
+
+# 8. Claude Code 本体（ネイティブインストーラー）
+if ! command -v claude >/dev/null 2>&1 && [[ ! -x "$HOME/.local/bin/claude" ]]; then
+  log "Installing Claude Code (native)..."
+  curl -fsSL https://claude.ai/install.sh | bash
+fi
+
+cat <<'EOF'
+
+[bootstrap] Setup complete!
+Next steps:
+  1. Open a new terminal to load the updated shell environment.
+  2. Sync Neovim plugins: nvim -c 'Lazy restore'
+  3. (Optional) If using Mac App Store apps (masApps), sign in to the App Store and re-run nix-switch.
+  4. (Optional) For rexweb, follow migrations/2026-12-09-install-rexweb.md.
+EOF
