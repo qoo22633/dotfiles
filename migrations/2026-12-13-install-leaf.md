@@ -12,16 +12,17 @@
 
 ## 完了チェック
 
-以下が期待どおりなら適用済み。手順は不要。
+mise の shim からバージョンを表示でき、Rex プラグインが配置されていれば適用済み。手順は不要。
 
 ```bash
-leaf --version   # 期待: leaf のバージョンが表示される
+"$HOME/.local/share/mise/shims/leaf" --version &&
+  test -r "${XDG_CONFIG_HOME:-$HOME/.config}/rex/leaf/init.lua"
 ```
 
 ## 手順
 
 1. `mise install "github:DeepanshuMishraa/leaf"` を実行する。
-2. Rex プラグインは宣言的に配置済み（flake input `leaf` の `lua/leaf` を `~/.config/rex/leaf` にリンクし、`init.lua` から `setup()`）。反映には `mise run nix-switch <host>` が必要。`leaf rex install` は `init.lua`（Nix store 経由の読み取り専用リンク）に書き込むため実行しないこと。
+2. `mise run nix-switch <host>` を実行し、Rex プラグインを反映する。`leaf rex install` は `init.lua`（Nix store 経由の読み取り専用リンク）に書き込むため実行しないこと。
 3. コーディングエージェント連携を使う場合は `leaf agent setup` を実行する（各エージェントに leaf のスキルを教える）。
 
 ## 確認
@@ -30,6 +31,8 @@ leaf --version   # 期待: leaf のバージョンが表示される
 leaf --version
 leaf open README.md   # Markdown が整形表示されれば OK
 ```
+
+Rex のコマンドパレットで `Leaf: Open Document…` が表示されることも確認する。Pi が mise で導入済みなら、`Leaf: Choose Agent…` に Pi が表示されることを確認する。
 
 ## 注意点・トラブルシュート
 

@@ -36,6 +36,22 @@
         "type": "github"
       }
     },
+    "leaf": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797099011,
+        "narHash": "sha256-WSS0zgm12pLhmR0FFwlqHiri8GqJgOdU2nS/botGpSQ=",
+        "owner": "DeepanshuMishraa",
+        "repo": "leaf",
+        "rev": "7c7d1ff4740ec552ddd636fe590c6bad30762622",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DeepanshuMishraa",
+        "repo": "leaf",
+        "type": "github"
+      }
+    },
     "local": {
       "locked": {
         "path": "./nix/local-example",
@@ -119,6 +135,7 @@
       "inputs": {
         "cursor-plugins": "cursor-plugins",
         "home-manager": "home-manager",
+        "leaf": "leaf",
         "local": "local",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
