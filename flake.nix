@@ -24,6 +24,15 @@
       flake = false;
     };
 
+    yomiyasu = {
+      url = "github:nanaism/yomiyasu";
+      flake = false;
+    };
+    cursor-plugins = {
+      url = "github:cursor/plugins";
+      flake = false;
+    };
+
     # 端末固有・非公開の設定（ユーザー名、社用 email、追加モジュール等）。
     # この public リポジトリにはダミー（./nix/local-example）だけを持ち、
     # 実適用時は scripts/nix-switch.sh が ~/.config/dotfiles-local を --override-input で注入する。

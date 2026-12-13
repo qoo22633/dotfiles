@@ -57,3 +57,5 @@ migrations/YYYY-MM-DD-<kebab-case-summary>.md
 | 2026-12-09 | [Rex に WebKit ブラウザペインを追加する](2026-12-09-install-rexweb.md) |
 | 2026-12-10 | [Pi に pi-advisor を追加する](2026-12-10-install-pi-advisor.md) |
 | 2026-12-13 | [difit を削除する](2026-12-13-remove-difit.md) |
+| 2026-12-13 | [Pi・agy・Claude Code の共通スキルへ移行](2026-12-13-share-agent-skills.md) |
+| 2026-12-13 | [yomiyasu と pstack を共通スキルに追加](2026-12-13-add-shared-yomiyasu-pstack.md) |

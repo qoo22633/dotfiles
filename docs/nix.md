@@ -13,7 +13,7 @@ macOS のシステム設定・Homebrew Cask・安定 CLI・dotfiles 配置・端
 ### dotfiles 配置の使い分け（`nix/modules/home/dotfiles.nix`）
 
 - **`mkOutOfStoreSymlink`（編集即時反映・書き込み発生）**: `nvim`（`lazy-lock.json` 書き換え + Lua 即時編集）、`mise`（`tasks/nix-switch` の相対パス解決 + `mise use -g`）
-- **Nix store 管理（`darwin-rebuild --rollback` で巻き戻し可能）**: `aerospace`, `borders`, `lazygit`, `sheldon`, `worktrunk`, `zeno`, `zsh/functions`, `zsh-abbr`, `rex/init.lua`、Claude Code（`commands/*.md`, `agents/*.md`, `statusline-command.sh`）、pi（`AGENTS.md`, `extensions/*`, `skills/*`, `model-fallback/config.json`）
+- **Nix store 管理（`darwin-rebuild --rollback` で巻き戻し可能）**: `aerospace`, `borders`, `lazygit`, `sheldon`, `worktrunk`, `zeno`, `zsh/functions`, `zsh-abbr`, `rex/init.lua`、Claude Code（`commands/*.md`, `agents/*.md`, `statusline-command.sh`）、共通スキル（`~/.agents/skills/*` と `~/.claude/skills/*`）、pi（`AGENTS.md`, `extensions/*`, 専用 `skills/*`, `model-fallback/config.json`）
 
 ## ホスト構成（2 軸のモジュール合成）
 
@@ -66,6 +66,26 @@ ln -s ~/ghq/github.com/<owner>/<private-repo>/<host> ~/.config/dotfiles-local
 ```
 
 > **秘密情報は置かない**: `darwinModule` / `homeModule` に書いた値は `/nix/store` に入り、Mac の全ユーザーから読めます。トークン等は `~/.zshrc.local` に置いてください。
+
+### Agent Skills の配置先
+
+- **Pi・agy・Claude Code 共通**: 公開できるスキルを `home/.agents/skills/<名前>/SKILL.md` に置きます。`git add` で追跡対象にし、`nix-switch` を実行してください。Home Manager は同じソースを `~/.agents/skills/<名前>` と `~/.claude/skills/<名前>` にリンクします。CLI は起動し直してください。agy が `~/.agents/skills/` を読むには 1.5.16 以上が必要です。
+- **Pi 専用**: `home/.pi/agent/skills/<名前>/` に置きます。個人プロファイルの `~/.pi/agent/skills/` にだけ配置されます。
+- **固定した外部スキル**: [yomiyasu](https://github.com/nanaism/yomiyasu) と [Cursor 版 pstack](https://github.com/cursor/plugins/tree/main/pstack) は `flake.lock` で固定し、共通スキルと同じ場所に配置します。更新は `nix flake update yomiyasu cursor-plugins` の後に `nix-switch` を実行します。pstack は `pstack/skills/` のみを配置します。Cursor 専用機能、プラグインのサブエージェント、自動化は入りません。
+- **その他の外部スキル**: 追加・更新には [Vercel の `skills` CLI](https://github.com/vercel-labs/skills) を使います。Home Manager と同じ名前を両方で管理しないでください。
+- **社用 Claude Code 専用**: 社用端末の `~/.claude/skills/<名前>/` に直接置くか、非公開の作業コピーからスキル単位でリンクします。共通スキルと別名にしてください。
+
+Pi に `pstack-claude` が入っている場合、共通配置の Cursor 版が同名のパッケージスキルより優先されます。Pi 向けの版を残すには、`pi config` で該当する共通スキルを無効にするか、`~/.pi/agent/settings.json` の既存の `skills` 配列に `"-~/.agents/skills/poteto-mode"` のように対象ディレクトリを列挙します。この設定は Pi にだけ効きます。
+
+社用スキルのリンクを `nix-switch` で管理する場合は、社用端末の `~/.config/dotfiles-local/flake.nix` の `homeModule` に次の設定を追加します。スキル本体は `local` flake のディレクトリ外に置きます。Nix は flake 入力のディレクトリごと `/nix/store` にコピーするためです。次の例ではリンク先パスは Nix store に記録されますが、スキル本文はコピーされません。
+
+```nix
+homeModule = { config, ... }: {
+  home.file.".claude/skills/work-example".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/.local/share/work-skills/work-example";
+};
+```
 
 ### 3. ビルド検証 → 適用 → `mise install`
 

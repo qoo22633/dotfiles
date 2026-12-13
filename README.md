@@ -62,8 +62,9 @@ dotfiles/
 │   ├── zsh/functions/         # zsh の自作関数（1 関数 1 ファイル、autoload）
 │   └── zsh-abbr/              # zsh-abbr (略語展開)
 ├── home/
+│   ├── .agents/skills/        # Pi・agy・Claude Code 共通スキル
 │   ├── .claude/               # statusline-command.sh, hooks/daily-log.sh (private のみ)
-│   └── .pi/agent/             # pi 共通 AGENTS.md, extensions, skills, model-fallback
+│   └── .pi/agent/             # Pi 専用 AGENTS.md, extensions, skills, model-fallback
 ├── .claude/                   # Claude Code のカスタムコマンド・エージェント
 ├── migrations/                # 端末間の移行手順（/dotfiles-migrate で適用）
 └── docs/                      # 詳細ドキュメント
