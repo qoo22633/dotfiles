@@ -17,6 +17,7 @@ terraform = "latest"
 # 更新が速い・npm / 独自配布の CLI（nixpkgs 外や鮮度重視のもの）
 sentry-cli = "latest"
 "github:rednafi/rexdiff" = "latest" # Rex 用 diff ビューア
+"github:DeepanshuMishraa/leaf" = "latest" # ターミナル PDF/Markdown リーダー + diff/PR レビュー（Rex プラグイン）
 worktrunk = "latest" # git worktree マネージャー（コマンドは wt）
 mole = "latest" # macOS クリーナー・最適化ツール（tw93/Mole、コマンドは mo / mole）
 "npm:vercel" = "60.1.3"

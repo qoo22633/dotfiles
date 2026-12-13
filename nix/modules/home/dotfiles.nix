@@ -34,5 +34,6 @@ in
     "rex/rexdiff.lua".source = self + "/.config/rex/rexdiff.lua";
     "rex/rex-extensions".source = inputs.rex-extensions;
     "rex/rex-worktrunk".source = inputs.rex-worktrunk;
+    "rex/leaf".source = inputs.leaf + "/lua/leaf";
   };
 }
