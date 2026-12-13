@@ -1,7 +1,7 @@
 # ── 関数 ──
 # ~/.config/zsh/functions/ に 1 関数 1 ファイル。初回呼び出し時に読み込まれる
 fpath=(~/.config/zsh/functions $fpath)
-autoload -Uz y ghq-fzf vi-cursor-select gh-open-pr gh-open-repo gh-pr-checkout-fzf
+autoload -Uz y ghq-fzf vi-cursor-select gh-open-pr gh-open-repo gh-pr-checkout-fzf port-kill-fzf
 
 # ── 補完 ──
 # Homebrew で入れたツール（docker / colima / brew / aerospace / rex 等）の補完。

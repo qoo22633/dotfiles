@@ -40,6 +40,7 @@
 | `Ctrl-X p` | 今のブランチの PR をブラウザで開く | `gh-open-pr` |
 | `Ctrl-X r` | リポジトリのページをブラウザで開く | `gh-open-repo` |
 | `Ctrl-O` | PR を fzf で選ぶ（一覧で `Enter` はブラウザで開く、`=` は checkout） | `gh-pr-checkout-fzf` |
+| `Ctrl-K` | port を使っているプロセスを fzf で選んで kill（`Enter` は SIGTERM、`Ctrl-K` で SIGKILL、`Tab` で複数選択） | `port-kill-fzf` |
 
 ## 自作関数（`.config/zsh/functions/`）
 
@@ -51,6 +52,7 @@
 | `ghq-fzf` | `Ctrl-G` 用の zle ウィジェット |
 | `gh-open-pr` / `gh-open-repo` | `Ctrl-X p` / `Ctrl-X r` 用の zle ウィジェット |
 | `gh-pr-checkout-fzf` | `Ctrl-O` 用の zle ウィジェット |
+| `port-kill-fzf` | `Ctrl-K` 用の zle ウィジェット（LISTEN 中の port を fzf で選んで kill） |
 | `vi-cursor-select` | vi モードに合わせてカーソル形状を変える（normal: ブロック / insert: 縦棒） |
 
 ## プラグイン（sheldon: `.config/sheldon/plugins.toml`）
