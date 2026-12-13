@@ -27,5 +27,12 @@ if (( $+commands[gh] && $+commands[fzf] )); then
   bindkey '^O' gh-pr-checkout-fzf
 fi
 
+# port を使っているプロセスを選んで kill (Ctrl-K)
+# ^H は vi-backward-delete-char（Backspace 扱い）なので使わない
+if (( $+commands[lsof] && $+commands[fzf] )); then
+  zle -N port-kill-fzf
+  bindkey '^K' port-kill-fzf
+fi
+
 # ── ローカル固有設定（git 管理外） ──
 [ -f ~/.zshrc.local ] && . ~/.zshrc.local

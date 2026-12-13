@@ -1,0 +1,60 @@
+# ポートを使用中のプロセスを fzf で選んで kill する (zle ウィジェット / Ctrl-K)
+# fzf 内: Tab で複数選択、Enter で SIGTERM、Ctrl-K で SIGKILL。絞り込みはそのまま打てばよい
+#
+# LISTEN 中のソケットだけを出す。開発サーバが「port を掴んでいて起動できない」状況の原因は
+# LISTEN で、ESTABLISHED まで出すと無関係なブラウザや通信中のプロセスが混ざるため
+local key out sig msg
+local -a lines picked pids killed failed
+
+lines=("${(@f)$(lsof -nP -iTCP -sTCP:LISTEN -Fpcn 2>/dev/null | awk '
+  /^p/ { pid = substr($0, 2); next }
+  /^c/ { cmd = substr($0, 2); next }
+  /^n/ {
+    port = substr($0, 2)
+    sub(/.*:/, "", port)
+    # 同じ port を IPv4 / IPv6 で二重に LISTEN するので、pid + port で 1 行に潰す
+    if (seen[pid ":" port]++) next
+    printf "%s\t%s\t%s\n", port, pid, cmd
+  }
+' | sort -k1,1n)}")
+
+if (( ${#lines} == 0 )); then
+  zle -M 'ポートを使用中のプロセスが見つかりませんでした'
+  zle reset-prompt
+  return
+fi
+
+# fzf --expect は押されたキーを先頭行に出す（Enter なら空行）
+out=$(print -r -- "${(F)lines}" | fzf --height 50% --reverse --cycle --multi \
+  --delimiter='\t' --tabstop 8 --header-first \
+  --header=$'PORT\tPID\tCOMMAND' \
+  --expect=ctrl-k \
+  --preview='ps -p {2} -o pid=,ppid=,etime=,command= 2>/dev/null' \
+  --preview-window='down,40%,wrap')
+
+if [[ -z $out ]]; then
+  zle -M 'キャンセルしました'
+  zle reset-prompt
+  return
+fi
+
+lines=("${(@f)${out%$'\n'}}")
+key=${lines[1]}
+picked=("${(@)lines[2,-1]}")
+pids=("${(@f)$(print -r -- "${(F)picked}" | cut -f2)}")
+
+sig=TERM
+[[ $key == ctrl-k ]] && sig=KILL
+
+for pid in "${pids[@]}"; do
+  if kill -"$sig" "$pid" 2>/dev/null; then
+    killed+=("$pid")
+  else
+    failed+=("$pid")
+  fi
+done
+
+msg="SIG$sig: PID ${(j:, :)killed}"
+(( ${#failed} )) && msg+=" / 失敗（権限なし？）: PID ${(j:, :)failed}"
+zle -M "$msg"
+zle reset-prompt
