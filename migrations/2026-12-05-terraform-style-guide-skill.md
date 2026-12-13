@@ -2,6 +2,8 @@
 
 - 日付: 2026-12-05
 
+> この移行は [共通スキルへの移行](2026-12-13-share-agent-skills.md) に置き換わりました。現行リビジョンでは以下の完了チェック・手順はスキップしてください。
+
 ## 背景
 
 Pi で Terraform の設定を書くときやレビューするときに、HashiCorp 公式のスタイル指針を参照できるようにする。取得元と固定リビジョンは `home/.pi/agent/skills/terraform-style-guide/UPSTREAM.md` に記録した。
