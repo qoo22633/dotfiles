@@ -23,6 +23,11 @@
       url = "github:haxybaxy/rex-worktrunk";
       flake = false;
     };
+    # leaf（ターミナル PDF/Markdown リーダー）の Rex プラグイン（lua/leaf のみ配置）
+    leaf = {
+      url = "github:DeepanshuMishraa/leaf";
+      flake = false;
+    };
 
     yomiyasu = {
       url = "github:nanaism/yomiyasu";

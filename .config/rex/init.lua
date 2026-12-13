@@ -59,3 +59,9 @@ end
 if has_config_file(rex_config_dir .. "/rexweb/init.lua") then
   require("rexweb").setup{ key = "alt+cmd+b" }
 end
+
+if has_config_file(rex_config_dir .. "/leaf/init.lua") then
+  dofile(rex_config_dir .. "/leaf/init.lua").setup{
+    bin = { os.getenv("HOME") .. "/.local/share/mise/shims/leaf" },
+  }
+end

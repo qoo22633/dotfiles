@@ -21,7 +21,7 @@ leaf --version   # 期待: leaf のバージョンが表示される
 ## 手順
 
 1. `mise install "github:DeepanshuMishraa/leaf"` を実行する。
-2. Rex プラグインとして組み込む場合は `leaf rex install` を実行する（コマンドパレットに Leaf のアクションが並ぶ）。
+2. Rex プラグインは宣言的に配置済み（flake input `leaf` の `lua/leaf` を `~/.config/rex/leaf` にリンクし、`init.lua` から `setup()`）。反映には `mise run nix-switch <host>` が必要。`leaf rex install` は `init.lua`（Nix store 経由の読み取り専用リンク）に書き込むため実行しないこと。
 3. コーディングエージェント連携を使う場合は `leaf agent setup` を実行する（各エージェントに leaf のスキルを教える）。
 
 ## 確認
