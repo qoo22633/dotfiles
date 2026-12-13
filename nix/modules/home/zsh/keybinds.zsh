@@ -27,6 +27,17 @@ if (( $+commands[gh] && $+commands[fzf] )); then
   bindkey '^O' gh-pr-checkout-fzf
 fi
 
+# worktree・ローカルブランチを選んで移動 (Ctrl-B)
+if (( $+functions[wt] )); then
+  wt-switch-picker() {
+    zle -I
+    wt switch --branches </dev/tty
+    zle reset-prompt
+  }
+  zle -N wt-switch-picker
+  bindkey '^B' wt-switch-picker
+fi
+
 # port を使っているプロセスを選んで kill (Ctrl-K)
 # ^H は vi-backward-delete-char（Backspace 扱い）なので使わない
 if (( $+commands[lsof] && $+commands[fzf] )); then

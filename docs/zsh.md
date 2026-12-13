@@ -39,6 +39,7 @@
 | `Ctrl-G` | ghq のリポジトリを fzf で選んで移動 | `ghq-fzf` |
 | `Ctrl-X p` | 今のブランチの PR をブラウザで開く | `gh-open-pr` |
 | `Ctrl-X r` | リポジトリのページをブラウザで開く | `gh-open-repo` |
+| `Ctrl-B` | worktree・ローカルブランチを選ぶ（`Enter` で移動、`Alt-X` で強制せずに削除、`Esc` で閉じる） | Worktrunk `wt switch --branches` |
 | `Ctrl-O` | PR を fzf で選ぶ（一覧で `Enter` はブラウザで開く、`=` は checkout） | `gh-pr-checkout-fzf` |
 | `Ctrl-K` | port を使っているプロセスを fzf で選んで kill（`Enter` は SIGTERM、`Ctrl-K` で SIGKILL、`Tab` で複数選択） | `port-kill-fzf` |
 
