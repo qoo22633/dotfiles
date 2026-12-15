@@ -74,7 +74,7 @@ alt-4 = 'workspace 4'
 alt-5 = 'workspace 5'
 
 # --- ワークスペース切り替え（アルファベット）---
-# alt-a → yab起動に使用（なければ Arc）
+# alt-a → yab起動に使用（なければ Google Chrome）
 # alt-d → Dia起動に使用
 # alt-f → Figma起動に使用
 # alt-i → Rex起動に使用
@@ -103,7 +103,7 @@ alt-shift-u = 'move-node-to-workspace U'
 alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
 # --- アプリ起動 ---
-alt-a = 'exec-and-forget open -a yab || open -a Arc'
+alt-a = 'exec-and-forget open -a yab || open -a "Google Chrome"'
 alt-d = 'exec-and-forget open -a Dia'
 alt-f = 'exec-and-forget open -a Figma'
 alt-i = 'exec-and-forget open -a Rex'
@@ -129,9 +129,9 @@ backspace = ['close-all-windows-but-current', 'mode main']
 # アプリをワークスペースに自動割り当て
 # ============================================================
 
-# Arc → ワークスペース 1
+# Google Chrome → ワークスペース A
 [[on-window-detected]]
-if.app-id = 'company.thebrowser.Browser'
+if.app-id = 'com.google.Chrome'
 run = 'move-node-to-workspace A'
 
 # Rex → ワークスペース I（タイルとして扱う。floating/fullscreen にしない）
