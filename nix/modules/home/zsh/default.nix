@@ -3,6 +3,9 @@
   programs.zsh = {
     enable = true;
 
+    # macOS 標準の /bin/zsh を使う（Nix 版 zsh は Antigravity の sandbox-exec 等で実行拒否されるため）
+    package = null;
+
     # ~/.zshrc / ~/.zshenv をホーム直下に配置（~/.config/zsh/functions との衝突回避 & 将来の既定変更警告を抑止）
     dotDir = config.home.homeDirectory;
 
