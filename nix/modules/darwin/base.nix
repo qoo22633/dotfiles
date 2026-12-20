@@ -17,6 +17,12 @@
     pkgs.jankyborders
   ];
 
+  # nix-darwin の programs.zsh は /etc/zshenv 管理のため有効のままにしつつ、
+  # /run/current-system/sw/bin/zsh のみ除外して macOS 標準の /bin/zsh を使わせる
+  environment.extraSetup = ''
+    rm -f $out/bin/zsh $out/bin/zsh-*
+  '';
+
   # nix-darwin のユーザー依存オプション（homebrew, system.defaults 等）の対象ユーザー
   system.primaryUser = local.username;
 
