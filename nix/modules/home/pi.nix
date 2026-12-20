@@ -38,10 +38,7 @@ in
   # ~/.pi/agent/ は認証情報（auth.json）やセッションと同居するため項目単位でリンクする。
   home.file = lib.mkMerge [
     {
-      # model-fallback/state.json は実行時に書き換わるため config.json のみ管理
       ".pi/agent/AGENTS.md".source = self + "/home/.pi/agent/AGENTS.md";
-      ".pi/agent/model-fallback/config.json".source =
-        self + "/home/.pi/agent/model-fallback/config.json";
     }
     piExtFiles
     piSkillFiles
