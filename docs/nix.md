@@ -13,7 +13,7 @@ macOS のシステム設定・Homebrew Cask・安定 CLI・dotfiles 配置・端
 ### dotfiles 配置の使い分け（`nix/modules/home/dotfiles.nix`）
 
 - **`mkOutOfStoreSymlink`（編集即時反映・書き込み発生）**: `nvim`（`lazy-lock.json` 書き換え + Lua 即時編集）、`mise`（`tasks/nix-switch` の相対パス解決 + `mise use -g`）
-- **Nix store 管理（`darwin-rebuild --rollback` で巻き戻し可能）**: `aerospace`, `borders`, `lazygit`, `sheldon`, `worktrunk`, `zeno`, `zsh/functions`, `zsh-abbr`, `rex/init.lua`、Claude Code（`commands/*.md`, `agents/*.md`, `statusline-command.sh`）、共通スキル（`~/.agents/skills/*` と `~/.claude/skills/*`）、pi（`AGENTS.md`, `extensions/*`, 専用 `skills/*`, `model-fallback/config.json`）
+- **Nix store 管理（`darwin-rebuild --rollback` で巻き戻し可能）**: `aerospace`, `borders`, `lazygit`, `sheldon`, `worktrunk`, `zeno`, `zsh/functions`, `zsh-abbr`, `rex/init.lua`、Claude Code（`commands/*.md`, `agents/*.md`, `statusline-command.sh`）、共通スキル（`~/.agents/skills/*` と `~/.claude/skills/*`）、pi（`AGENTS.md`, `extensions/*`, 専用 `skills/*`）
 
 ## ホスト構成（2 軸のモジュール合成）
 

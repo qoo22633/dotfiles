@@ -64,7 +64,7 @@ dotfiles/
 ├── home/
 │   ├── .agents/skills/        # Pi・agy・Claude Code 共通スキル
 │   ├── .claude/               # statusline-command.sh, hooks/daily-log.sh (private のみ)
-│   └── .pi/agent/             # Pi 専用 AGENTS.md, extensions, skills, model-fallback
+│   └── .pi/agent/             # Pi 専用 AGENTS.md, extensions, skills
 ├── .claude/                   # Claude Code のカスタムコマンド・エージェント
 ├── migrations/                # 端末間の移行手順（/dotfiles-migrate で適用）
 └── docs/                      # 詳細ドキュメント

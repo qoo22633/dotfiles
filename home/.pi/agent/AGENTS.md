@@ -46,7 +46,6 @@
 
 ## Pi のモデル分担
 
-- メインは Codex の契約枠を使う。利用制限エラー（429）が出たら `pi-model-fallback` が Go の DeepSeek Flash に切り替える。
-- 子エージェントを起動するときは `model: "opencode-go/deepseek-v4.1-flash"` を明示する。省略・`auto`・`inherit-parent` は親の GPT を継承するため使わない。
-- Go の枠も使い切った場合は停止して知らせる。DeepSeek の直接APIや別の従量課金先には自動で切り替えない。
+- メイン・子エージェントともに OpenCode Go の `opencode-go/deepseek-v4.1-flash` を使う。
+- Go の枠を使い切った場合は停止して知らせる。DeepSeek の直接APIや別の従量課金先には自動で切り替えない。
 

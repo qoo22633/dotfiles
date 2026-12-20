@@ -3,7 +3,6 @@
  *
  *   📂 ~/repo │ 🌿 main +12 -3
  *   🧠 ███░░░░░░░░░░░░ 21% │ 💪 (opencode-go) deepseek-v4.1-flash (high)
- *   🕐 █░░░░░░░░░░░░░░ 7% resets in 2h 35m │ 📅 ░░░░░░░░░░░░░░░ 1% resets in 4d 6h
  *   ⏳ ███░░░░░░░░░░░░ 23% resets in 3h 25m │ 🗓️ █████░░░░░░░░░░ 30% resets in 4d 6h
  *   （extension のステータス。billion-context-pi など）
  *
@@ -12,7 +11,6 @@
 
 import type { ExtensionAPI, ExtensionContext, Theme } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth } from "@earendil-works/pi-tui";
-import { type CodexRateLimits, type RateLimitWindow, currentPercent, parseCodexRateLimitsEvent, readCachedRateLimits, writeCachedRateLimits } from "./lib/codex-rate-limits.ts";
 import { type GoUsageResult, type GoUsageWindow, fetchGoUsage } from "./lib/go-usage.ts";
 
 const BAR_CELLS = 15;
@@ -34,12 +32,6 @@ function renderGauge(percent: number | null, theme: Theme): string {
 	if (percent > ERROR_PERCENT) return theme.fg("error", gauge);
 	if (percent > WARNING_PERCENT) return theme.fg("warning", gauge);
 	return gauge;
-}
-
-function renderRateLimit(window: RateLimitWindow | null, now: number, theme: Theme): string {
-	const gauge = renderGauge(currentPercent(window, now), theme);
-	if (!window || window.resetAt <= now) return gauge;
-	return `${gauge} ${theme.fg("dim", `resets in ${formatResetTime(window.resetAt, now)}`)}`;
 }
 
 function formatResetTime(resetAt: number, now: number): string {
@@ -101,7 +93,6 @@ function findLatestRespondingModel(ctx: ExtensionContext): string | null {
 }
 
 export default function (pi: ExtensionAPI) {
-	let rateLimits: CodexRateLimits | null = null;
 	let respondingModel: string | null = null;
 	let gitChanges: GitChanges = { insertions: 0, deletions: 0 };
 	let requestRender = () => {};
@@ -146,7 +137,7 @@ export default function (pi: ExtensionAPI) {
 					if (!controller.signal.aborted) tui.requestRender();
 				}
 			}
-			// メインが Codex でも、子エージェントが消費する Go の共有枠を監視する。
+			// OpenCode Go の共有利用枠を定期的に更新する。
 			const goTimer = setInterval(() => { void refreshGoUsage(); }, GO_REFRESH_INTERVAL_MS);
 			goTimer.unref();
 			void refreshGoUsage();
@@ -174,11 +165,7 @@ export default function (pi: ExtensionAPI) {
 					const context = `🧠 ${renderGauge(ctx.getContextUsage()?.percent ?? null, theme)}`;
 
 					const now = nowSeconds();
-					const fiveHour = renderRateLimit(rateLimits?.fiveHour ?? null, now, theme);
-					const weekly = renderRateLimit(rateLimits?.weekly ?? null, now, theme);
-					const limits = `🕐 ${fiveHour} │ 📅 ${weekly}`;
-
-					const lines = [location, `${context} │ ${modelLabel}`, limits];
+					const lines = [location, `${context} │ ${modelLabel}`];
 					switch (goState.kind) {
 						case "ready": {
 							const usage = goState.usage;
@@ -212,8 +199,6 @@ export default function (pi: ExtensionAPI) {
 
 	pi.on("session_start", async (_event, ctx) => {
 		if (!ctx.hasUI) return;
-		// 起動直後は Codex からの通知がまだ無いので、前回までの値（別の pi が書いたもの）を出しておく
-		rateLimits = readCachedRateLimits();
 		respondingModel = findLatestRespondingModel(ctx);
 		installFooter(ctx);
 		await refreshGitChanges(ctx.cwd);
@@ -223,13 +208,5 @@ export default function (pi: ExtensionAPI) {
 		if (!ctx.hasUI) return;
 		respondingModel = findLatestRespondingModel(ctx);
 		await refreshGitChanges(ctx.cwd);
-	});
-
-	pi.on("provider_stream_event", (event) => {
-		const parsed = parseCodexRateLimitsEvent(event.data);
-		if (!parsed) return;
-		rateLimits = parsed;
-		writeCachedRateLimits(parsed);
-		requestRender();
 	});
 }

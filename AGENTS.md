@@ -64,7 +64,7 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
   - `~/.config/rex/init.lua`（ファイル単位）
   - Claude Code: `~/.claude/statusline-command.sh`, `~/.claude/commands/*.md`, `~/.claude/agents/*.md`（自動検出してファイル単位）。`private` プロファイルのみ `~/.claude/hooks/daily-log.sh` と `~/.claude/settings.json` の `SessionEnd` フック登録（`home.activation` + `jq`）を有効化。
   - 共通 Agent Skills（`nix/modules/home/agents.nix`）: `home/.agents/skills/<name>` を `~/.agents/skills/<name>` と `~/.claude/skills/<name>` にスキル単位でリンク。社用限定スキルは [端末ローカルで管理](docs/nix.md#agent-skills-の配置先)。
-  - pi（`private` プロファイルのみ・`nix/modules/home/pi.nix`）: `~/.pi/agent/AGENTS.md`, `~/.pi/agent/model-fallback/config.json`, `~/.pi/agent/extensions/*`（項目単位）, `~/.pi/agent/skills/<name>`（`SKILL.md` を持つ自作スキル単位）。本体は `.config/mise/config.private.toml` で管理。
+  - pi（`private` プロファイルのみ・`nix/modules/home/pi.nix`）: `~/.pi/agent/AGENTS.md`, `~/.pi/agent/extensions/*`（項目単位）, `~/.pi/agent/skills/<name>`（`SKILL.md` を持つ自作スキル単位）。本体は `.config/mise/config.private.toml` で管理。
 
 > **Flakes の注意点**: Nix Flakes は git に追跡されているファイルのみ評価する。新規ファイルを追加したら `git add` してから `nix-switch` を実行すること。
 

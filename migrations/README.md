@@ -59,3 +59,4 @@ migrations/YYYY-MM-DD-<kebab-case-summary>.md
 | 2026-12-13 | [difit を削除する](2026-12-13-remove-difit.md) |
 | 2026-12-13 | [Pi・agy・Claude Code の共通スキルへ移行](2026-12-13-share-agent-skills.md) |
 | 2026-12-13 | [yomiyasu と pstack を共通スキルに追加](2026-12-13-add-shared-yomiyasu-pstack.md) |
+| 2026-12-20 | [Pi のメインモデルを OpenCode Go の DeepSeek Flash に移行](2026-12-20-pi-opencode-go-main.md) |
