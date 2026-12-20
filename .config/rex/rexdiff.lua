@@ -5,7 +5,7 @@
 -- To change a setting, edit it, then run "rex config reload".
 -- rexdiff does not change this file. The action is in rexdiff_toggle.lua.
 local settings = {
-  -- key = "shift+cmd+r", -- the key of the toggle, or false for none
+  key = false, -- init.lua で alt+cmd+r にまとめて割り当てる
   -- placement = "split", -- split, zoomed, tab, or overlay
   -- direction = "right", -- of the split: right or down
   -- layout = "unified", -- or split

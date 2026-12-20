@@ -47,7 +47,6 @@ end
 
 if has_config_file(rex_config_dir .. "/rexdiff.lua") then
   require("rexdiff")
-  rex.unbind("shift+cmd+r")
   rex.bind("alt+cmd+r", "rexdiff_toggle")
 end
 
