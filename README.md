@@ -11,7 +11,7 @@ macOS 用の個人開発環境設定。**Nix (`nix-darwin` + `home-manager`)** �
 # host: private-macbook | work-macbook | private-macmini
 ```
 
-- リポジトリは `~/dotfiles` に clone されます（場所は `DOTFILES_CLONE_DIR` で変更可能）
+- リポジトリは `~/ghq/github.com/qoo22633/dotfiles` に clone されます（場所は `DOTFILES_CLONE_DIR` で変更可能。`init-local` が作成する設定に clone 先が書き込まれます）
 - 初回は端末ローカル設定 `~/.config/dotfiles-local/flake.nix` を作成して入力待ちになります。別のターミナルで `gitEmail` 等を編集してから Enter を押すと、そのまま `nix-darwin` 適用と `mise install` まで続行します（非公開リポジトリの設定を使う場合は、先に `~/.config/dotfiles-local` をリンクしておきます）
 - 終わったら新しいターミナルを開き、`nvim -c 'Lazy restore'` と（個人端末なら）`pi` の `/login` を済ませます
 

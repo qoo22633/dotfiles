@@ -43,7 +43,7 @@ macOS のシステム設定・Homebrew Cask・安定 CLI・dotfiles 配置・端
 # host: private-macbook | work-macbook | private-macmini
 ```
 
-- リポジトリは `~/dotfiles` に clone されます（`DOTFILES_CLONE_DIR` で変更可能）。clone 済みなら `./bootstrap.sh <host>` で同じ処理を実行できます
+- リポジトリは `~/ghq/github.com/qoo22633/dotfiles` に clone されます（`DOTFILES_CLONE_DIR` で変更可能）。clone 済みなら `./bootstrap.sh <host>` で同じ処理を実行できます
 - 初回は `~/.config/dotfiles-local/flake.nix` を作成して入力待ちになります。別のターミナルで `gitEmail` 等を編集してから Enter を押すと、そのまま `nix-switch` と `mise install` まで続行します（非対話実行では一度終了するので再実行してください）
 - 非公開リポジトリの設定を使う場合は、先に `~/.config/dotfiles-local` をリンクしておきます
 - 終わったら新しいターミナルを開き、`nvim -c 'Lazy restore'` と（個人端末なら）`pi` の `/login` を済ませます

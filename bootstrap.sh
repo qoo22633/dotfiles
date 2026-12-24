@@ -15,7 +15,7 @@ set -euo pipefail
 #   host: private-macbook | work-macbook | private-macmini
 #
 # curl から直接実行した場合は、Homebrew と Xcode Command Line Tools（git を含む）を
-# 導入し、~/dotfiles に clone してから clone 側の bootstrap.sh を実行する。
+# 導入し、~/ghq/github.com/qoo22633/dotfiles に clone してから clone 側の bootstrap.sh を実行する。
 # ============================================================
 
 log()  { echo "[bootstrap] $*"; }
@@ -52,7 +52,8 @@ esac
 SCRIPT_PATH="${BASH_SOURCE[0]:-}"
 if [[ -z "$SCRIPT_PATH" || ! -f "$(dirname "$SCRIPT_PATH")/flake.nix" ]]; then
   REPO_URL="${DOTFILES_REPO_URL:-https://github.com/qoo22633/dotfiles.git}"
-  CLONE_DIR="${DOTFILES_CLONE_DIR:-$HOME/dotfiles}"
+  # nix/modules/home/dotfiles.nix の dotfilesDir 既定値（ghq 配置）に合わせる
+  CLONE_DIR="${DOTFILES_CLONE_DIR:-$HOME/ghq/github.com/qoo22633/dotfiles}"
   ensure_homebrew
   if ! command -v git >/dev/null 2>&1; then
     echo "[bootstrap] Error: git not found. Install Xcode Command Line Tools first." >&2
@@ -60,12 +61,17 @@ if [[ -z "$SCRIPT_PATH" || ! -f "$(dirname "$SCRIPT_PATH")/flake.nix" ]]; then
   fi
   if [[ ! -d "$CLONE_DIR/.git" ]]; then
     log "Cloning $REPO_URL -> $CLONE_DIR"
+    mkdir -p "$(dirname "$CLONE_DIR")"
     git clone "$REPO_URL" "$CLONE_DIR"
   fi
+  # 呼び出し元のディレクトリの mise 設定に引っ張られないよう、checkout 内で実行する
+  cd "$CLONE_DIR"
   exec "$CLONE_DIR/bootstrap.sh" "$HOST"
 fi
 
 DOTFILES_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
+# 呼び出し元のプロジェクトの mise 設定で dotfiles のツール版が上書きされないようにする
+cd "$DOTFILES_DIR"
 
 # 1. Homebrew（GUI アプリの Cask 管理に nix-darwin が利用）
 ensure_homebrew
