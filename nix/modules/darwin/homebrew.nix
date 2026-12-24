@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, profile, ... }:
 {
   # Homebrew 管理（GUI アプリ専用）
   # CLI ツールは nix/modules/home/packages.nix（安定 CLI）と mise（ランタイム・最新 AI CLI）へ移行済み。
@@ -17,8 +17,8 @@
     # （untrusted tap として brew に拒否されるのを避ける）
     taps = [ ];
 
-    # 全端末共通の GUI アプリ。端末固有のもの（社用だけのアプリ等）は
-    # ~/.config/dotfiles-local/flake.nix の darwinModule に homebrew.casks として書く。
+    # 全端末共通の GUI アプリ。個人用アプリは profile で条件分岐し、
+    # 公開したくない端末固有アプリは ~/.config/dotfiles-local/flake.nix の darwinModule に書く。
     casks = [
       "aerospace"
       "rex-app"
@@ -29,6 +29,10 @@
       "raycast"
       "slack"
       "tableplus"
+    ]
+    ++ lib.optionals (profile == "private") [
+      # 個人用ブラウザ。cask が /opt/homebrew/bin/yab の CLI ラッパーも配置する
+      "yab"
     ];
   };
 }
