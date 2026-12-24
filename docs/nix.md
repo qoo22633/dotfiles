@@ -19,7 +19,7 @@ macOS のシステム設定・Homebrew Cask・安定 CLI・dotfiles 配置・端
 
 | ホスト名 | 用途 (`profile`) | 形態 (`formFactor`) | 主な違い |
 |---|---|---|---|
-| `private-macbook` | `private` | `laptop` | MacBook トラックパッド設定 + 個人用（`MISE_ENV=private`, `pi`, OrbStack, Obsidian CLI, `daily-log.sh` フック等） |
+| `private-macbook` | `private` | `laptop` | MacBook トラックパッド設定 + 個人用（`MISE_ENV=private`, `pi`, OrbStack, Obsidian CLI, `daily-log.sh` フック, yab cask, OpenBot 等） |
 | `work-macbook` | `work` | `laptop` | MacBook トラックパッド設定 + 社用（`MISE_ENV=work`, `DENO_TLS_CA_STORE = "system"` 等、`pi` / `daily-log.sh` 無効） |
 | `private-macmini` | `private` | `desktop` | 据え置き設定（トラックパッド設定なし） + 個人用 |
 
@@ -118,4 +118,5 @@ nix flake update
 
 - `nix/modules/darwin/base.nix` は Determinate Nix 前提で `nix.enable = false;` にしています。標準 Nix インストーラーを使う場合は `true` にしてください。
 - `nix/modules/darwin/homebrew.nix` は `onActivation.cleanup = "none";` にしており、社用 PC 等で手動導入した Homebrew パッケージを削除しません。
+- 個人用アプリは `profile == "private"` の条件で追加します（例: `yab`）。Homebrew cask が存在しない GUI アプリ（OpenBot）は `nix/modules/home/profiles/private.nix` の activation で未導入時のみ公式 DMG から配置します。
 - `~/.claude/` や `~/.pi/agent/`、`${XDG_CONFIG_HOME}/rex/` はランタイムデータ・認証情報と同居するため、必ずファイル／項目単位で管理しています。
