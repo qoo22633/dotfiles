@@ -11,15 +11,29 @@ set -euo pipefail
 #
 # 使い方:
 #   ./bootstrap.sh <host>
+#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/qoo22633/dotfiles/main/bootstrap.sh)" -- <host>
 #   host: private-macbook | work-macbook | private-macmini
+#
+# curl から直接実行した場合は、Homebrew と Xcode Command Line Tools（git を含む）を
+# 導入し、~/dotfiles に clone してから clone 側の bootstrap.sh を実行する。
 # ============================================================
-
-DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-HOST="${1:-}"
-LOCAL_DIR="${DOTFILES_LOCAL_DIR:-$HOME/.config/dotfiles-local}"
 
 log()  { echo "[bootstrap] $*"; }
 warn() { echo "[bootstrap] Warning: $*" >&2; }
+
+ensure_homebrew() {
+  # GUI アプリの Cask 管理に nix-darwin が利用する。初回は Xcode Command Line Tools も入る
+  if ! command -v brew >/dev/null 2>&1 && [[ ! -x /opt/homebrew/bin/brew ]]; then
+    log "Installing Homebrew..."
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  fi
+  if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  fi
+}
+
+HOST="${1:-}"
+LOCAL_DIR="${DOTFILES_LOCAL_DIR:-$HOME/.config/dotfiles-local}"
 
 case "$HOST" in
   private-macbook|private-macmini)
@@ -34,14 +48,27 @@ case "$HOST" in
     ;;
 esac
 
+# curl 経由で実行された場合はリポジトリ内にいないため、clone してからやり直す
+SCRIPT_PATH="${BASH_SOURCE[0]:-}"
+if [[ -z "$SCRIPT_PATH" || ! -f "$(dirname "$SCRIPT_PATH")/flake.nix" ]]; then
+  REPO_URL="${DOTFILES_REPO_URL:-https://github.com/qoo22633/dotfiles.git}"
+  CLONE_DIR="${DOTFILES_CLONE_DIR:-$HOME/dotfiles}"
+  ensure_homebrew
+  if ! command -v git >/dev/null 2>&1; then
+    echo "[bootstrap] Error: git not found. Install Xcode Command Line Tools first." >&2
+    exit 1
+  fi
+  if [[ ! -d "$CLONE_DIR/.git" ]]; then
+    log "Cloning $REPO_URL -> $CLONE_DIR"
+    git clone "$REPO_URL" "$CLONE_DIR"
+  fi
+  exec "$CLONE_DIR/bootstrap.sh" "$HOST"
+fi
+
+DOTFILES_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
+
 # 1. Homebrew（GUI アプリの Cask 管理に nix-darwin が利用）
-if ! command -v brew >/dev/null 2>&1 && [[ ! -x /opt/homebrew/bin/brew ]]; then
-  log "Installing Homebrew..."
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-fi
-if [[ -x /opt/homebrew/bin/brew ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
+ensure_homebrew
 
 # 2. Determinate Nix
 if ! command -v nix >/dev/null 2>&1 && [[ ! -x /nix/var/nix/profiles/default/bin/nix ]]; then

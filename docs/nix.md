@@ -95,7 +95,11 @@ homeModule = { config, ... }: {
 mise install                                    # 言語ランタイムと最新 AI CLI を導入
 ```
 
-※ 新規 Mac で上記 1〜3（Homebrew・Determinate Nix 導入、初回 `/etc/*` 退避、`dotfiles-local` 確認、`nix-switch`、`MISE_ENV` 付き `mise install`、`rexdiff install`、Claude Code 導入）をまとめて実行したい場合は `./bootstrap.sh <host>` を使います。
+※ 新規 Mac で上記 1〜3（Homebrew・Determinate Nix 導入、初回 `/etc/*` 退避、`dotfiles-local` 確認、`nix-switch`、`MISE_ENV` 付き `mise install`、`rexdiff install`、Claude Code 導入）をまとめて実行したい場合は `bootstrap.sh` を使います。clone 前なら次の1コマンドで clone から実行できます（clone 済みなら `./bootstrap.sh <host>`）。
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/qoo22633/dotfiles/main/bootstrap.sh)" -- <host>
+```
 
 ## 日常の運用コマンド
 
