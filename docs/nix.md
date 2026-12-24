@@ -34,7 +34,33 @@ macOS のシステム設定・Homebrew Cask・安定 CLI・dotfiles 配置・端
 
 ## 新規 Mac のセットアップ手順
 
-### 1. Homebrew と Determinate Nix をインストールする
+### 1コマンドでセットアップする（推奨）
+
+まっさらな Mac では、次の1コマンドで Homebrew・Xcode Command Line Tools・Determinate Nix の導入、dotfiles の clone、nix-darwin 適用、`mise install`、`rexdiff install`、Claude Code 導入までを実行します。
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/qoo22633/dotfiles/main/bootstrap.sh)" -- private-macmini
+# host: private-macbook | work-macbook | private-macmini
+```
+
+- リポジトリは `~/ghq/github.com/qoo22633/dotfiles` に clone されます（`DOTFILES_CLONE_DIR` で変更可能）。clone 済みなら `./bootstrap.sh <host>` で同じ処理を実行できます
+- 初回は `~/.config/dotfiles-local/flake.nix` を作成して入力待ちになります。別のターミナルで `gitEmail` 等を編集してから Enter を押すと、そのまま `nix-switch` と `mise install` まで続行します（非対話実行では一度終了するので再実行してください）
+- 非公開リポジトリの設定を使う場合は、先に `~/.config/dotfiles-local` をリンクしておきます
+- 終わったら新しいターミナルを開き、`nvim -c 'Lazy restore'` と（個人端末なら）`pi` の `/login` を済ませます
+
+### 手動でセットアップする場合
+
+#### 1. リポジトリを clone して移動する
+
+```bash
+mkdir -p ~/ghq/github.com/qoo22633
+git clone https://github.com/qoo22633/dotfiles.git ~/ghq/github.com/qoo22633/dotfiles
+cd ~/ghq/github.com/qoo22633/dotfiles
+```
+
+まっさらな Mac では最初の `git clone` で Xcode Command Line Tools のインストール画面が出ることがあります。別の場所に clone した場合は、後の手順で作成する `~/.config/dotfiles-local/flake.nix` に `dotfilesDir = "<clone 先>";` を追記してください（既定は `~/ghq/github.com/qoo22633/dotfiles`）。
+
+#### 2. Homebrew と Determinate Nix をインストールする
 
 ```bash
 # Homebrew（GUI Cask 用）
@@ -50,7 +76,7 @@ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix 
 > ssl-cert-file = /path/to/corporate-root-ca.pem
 > ```
 
-### 2. 端末ローカル設定ファイルを作成する
+#### 3. 端末ローカル設定ファイルを作成する
 
 ```bash
 ./scripts/nix-switch.sh init-local
@@ -67,7 +93,15 @@ ln -s ~/ghq/github.com/<owner>/<private-repo>/<host> ~/.config/dotfiles-local
 
 > **秘密情報は置かない**: `darwinModule` / `homeModule` に書いた値は `/nix/store` に入り、Mac の全ユーザーから読めます。トークン等は `~/.zshrc.local` に置いてください。
 
-### Agent Skills の配置先
+#### 4. ビルド検証 → 適用 → `mise install`
+
+```bash
+./scripts/nix-switch.sh build private-macbook   # 適用せずビルドのみ検証
+./scripts/nix-switch.sh private-macbook         # OS・home-manager へ反映
+mise install                                    # 言語ランタイムと最新 AI CLI を導入
+```
+
+## Agent Skills の配置先
 
 - **Pi・agy・Claude Code 共通**: 公開できるスキルを `home/.agents/skills/<名前>/SKILL.md` に置きます。`git add` で追跡対象にし、`nix-switch` を実行してください。Home Manager は同じソースを `~/.agents/skills/<名前>` と `~/.claude/skills/<名前>` にリンクします。CLI は起動し直してください。agy が `~/.agents/skills/` を読むには 1.5.16 以上が必要です。
 - **Pi 専用**: `home/.pi/agent/skills/<名前>/` に置きます。個人プロファイルの `~/.pi/agent/skills/` にだけ配置されます。
@@ -86,16 +120,6 @@ homeModule = { config, ... }: {
       "${config.home.homeDirectory}/.local/share/work-skills/work-example";
 };
 ```
-
-### 3. ビルド検証 → 適用 → `mise install`
-
-```bash
-./scripts/nix-switch.sh build private-macbook   # 適用せずビルドのみ検証
-./scripts/nix-switch.sh private-macbook         # OS・home-manager へ反映
-mise install                                    # 言語ランタイムと最新 AI CLI を導入
-```
-
-※ 新規 Mac で上記 1〜3（Homebrew・Determinate Nix 導入、初回 `/etc/*` 退避、`dotfiles-local` 確認、`nix-switch`、`MISE_ENV` 付き `mise install`、`rexdiff install`、Claude Code 導入）をまとめて実行したい場合は `./bootstrap.sh <host>` を使います。
 
 ## 日常の運用コマンド
 

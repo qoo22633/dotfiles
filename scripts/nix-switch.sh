@@ -69,7 +69,11 @@ init_local() {
   local current_user
   current_user="$(id -un)"
   mkdir -p "$LOCAL_DIR"
-  sed "s/username = \"yudai\";/username = \"${current_user}\";/" "$EXAMPLE_FLAKE" > "$LOCAL_FLAKE"
+  # 実際の clone 先を dotfilesDir に書く（既定の ghq 配置以外でも nvim / mise のリンクが壊れないようにする）
+  sed \
+    -e "s/username = \"yudai\";/username = \"${current_user}\";/" \
+    -e "s|# dotfilesDir = \"/Users/yudai/dotfiles\";|dotfilesDir = \"${DOTFILES_DIR}\";|" \
+    "$EXAMPLE_FLAKE" > "$LOCAL_FLAKE"
   echo "[nix-switch] Created: $LOCAL_FLAKE (username = \"${current_user}\")"
   echo "[nix-switch] Edit this file to set gitEmail and machine-specific overrides."
 }

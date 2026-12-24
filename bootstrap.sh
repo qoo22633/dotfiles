@@ -11,15 +11,29 @@ set -euo pipefail
 #
 # 使い方:
 #   ./bootstrap.sh <host>
+#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/qoo22633/dotfiles/main/bootstrap.sh)" -- <host>
 #   host: private-macbook | work-macbook | private-macmini
+#
+# curl から直接実行した場合は、Homebrew と Xcode Command Line Tools（git を含む）を
+# 導入し、~/ghq/github.com/qoo22633/dotfiles に clone してから clone 側の bootstrap.sh を実行する。
 # ============================================================
-
-DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-HOST="${1:-}"
-LOCAL_DIR="${DOTFILES_LOCAL_DIR:-$HOME/.config/dotfiles-local}"
 
 log()  { echo "[bootstrap] $*"; }
 warn() { echo "[bootstrap] Warning: $*" >&2; }
+
+ensure_homebrew() {
+  # GUI アプリの Cask 管理に nix-darwin が利用する。初回は Xcode Command Line Tools も入る
+  if ! command -v brew >/dev/null 2>&1 && [[ ! -x /opt/homebrew/bin/brew ]]; then
+    log "Installing Homebrew..."
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  fi
+  if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  fi
+}
+
+HOST="${1:-}"
+LOCAL_DIR="${DOTFILES_LOCAL_DIR:-$HOME/.config/dotfiles-local}"
 
 case "$HOST" in
   private-macbook|private-macmini)
@@ -34,14 +48,33 @@ case "$HOST" in
     ;;
 esac
 
+# curl 経由で実行された場合はリポジトリ内にいないため、clone してからやり直す
+SCRIPT_PATH="${BASH_SOURCE[0]:-}"
+if [[ -z "$SCRIPT_PATH" || ! -f "$(dirname "$SCRIPT_PATH")/flake.nix" ]]; then
+  REPO_URL="${DOTFILES_REPO_URL:-https://github.com/qoo22633/dotfiles.git}"
+  # nix/modules/home/dotfiles.nix の dotfilesDir 既定値（ghq 配置）に合わせる
+  CLONE_DIR="${DOTFILES_CLONE_DIR:-$HOME/ghq/github.com/qoo22633/dotfiles}"
+  ensure_homebrew
+  if ! command -v git >/dev/null 2>&1; then
+    echo "[bootstrap] Error: git not found. Install Xcode Command Line Tools first." >&2
+    exit 1
+  fi
+  if [[ ! -d "$CLONE_DIR/.git" ]]; then
+    log "Cloning $REPO_URL -> $CLONE_DIR"
+    mkdir -p "$(dirname "$CLONE_DIR")"
+    git clone "$REPO_URL" "$CLONE_DIR"
+  fi
+  # 呼び出し元のディレクトリの mise 設定に引っ張られないよう、checkout 内で実行する
+  cd "$CLONE_DIR"
+  exec "$CLONE_DIR/bootstrap.sh" "$HOST"
+fi
+
+DOTFILES_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
+# 呼び出し元のプロジェクトの mise 設定で dotfiles のツール版が上書きされないようにする
+cd "$DOTFILES_DIR"
+
 # 1. Homebrew（GUI アプリの Cask 管理に nix-darwin が利用）
-if ! command -v brew >/dev/null 2>&1 && [[ ! -x /opt/homebrew/bin/brew ]]; then
-  log "Installing Homebrew..."
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-fi
-if [[ -x /opt/homebrew/bin/brew ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
+ensure_homebrew
 
 # 2. Determinate Nix
 if ! command -v nix >/dev/null 2>&1 && [[ ! -x /nix/var/nix/profiles/default/bin/nix ]]; then
@@ -71,13 +104,16 @@ if [[ ! -f "$LOCAL_DIR/flake.nix" ]]; then
     cat <<EOF
 
 [bootstrap] Local override file was created at: $LOCAL_DIR/flake.nix
-[bootstrap] Before continuing, either:
-  1. Edit $LOCAL_DIR/flake.nix (set gitEmail and machine-specific overrides), OR
-  2. Replace $LOCAL_DIR with a symlink to your private dotfiles-local/<host> repo.
-[bootstrap] Then re-run:
-  ./bootstrap.sh $HOST
+[bootstrap] Edit it now (set gitEmail and machine-specific overrides), or replace
+[bootstrap] $LOCAL_DIR with a symlink to your private dotfiles-local/<host> repo.
+[bootstrap] After editing, return here and press Enter to continue.
 EOF
-    exit 0
+    if [[ -t 0 ]]; then
+      read -r -p "[bootstrap] Press Enter to continue (Ctrl-C to abort): " _
+    else
+      echo "[bootstrap] Non-interactive run: edit the file, then re-run: ./bootstrap.sh $HOST"
+      exit 0
+    fi
   fi
 fi
 
