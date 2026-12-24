@@ -20,7 +20,7 @@ sentry-cli = "latest"
 "github:DeepanshuMishraa/leaf" = "latest" # ターミナル PDF/Markdown リーダー + diff/PR レビュー（Rex プラグイン）
 worktrunk = "latest" # git worktree マネージャー（コマンドは wt）
 mole = "latest" # macOS クリーナー・最適化ツール（tw93/Mole、コマンドは mo / mole）
-"npm:vercel" = "60.1.3"
+"npm:vercel" = "latest"
 
 # 公式 gwscli は Registry の対象外。配布 URL にバージョンがないため、更新は mise install --force http:gwscli。
 [tools."http:gwscli"]
