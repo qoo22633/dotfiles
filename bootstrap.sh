@@ -98,13 +98,16 @@ if [[ ! -f "$LOCAL_DIR/flake.nix" ]]; then
     cat <<EOF
 
 [bootstrap] Local override file was created at: $LOCAL_DIR/flake.nix
-[bootstrap] Before continuing, either:
-  1. Edit $LOCAL_DIR/flake.nix (set gitEmail and machine-specific overrides), OR
-  2. Replace $LOCAL_DIR with a symlink to your private dotfiles-local/<host> repo.
-[bootstrap] Then re-run:
-  ./bootstrap.sh $HOST
+[bootstrap] Edit it now (set gitEmail and machine-specific overrides), or replace
+[bootstrap] $LOCAL_DIR with a symlink to your private dotfiles-local/<host> repo.
+[bootstrap] After editing, return here and press Enter to continue.
 EOF
-    exit 0
+    if [[ -t 0 ]]; then
+      read -r -p "[bootstrap] Press Enter to continue (Ctrl-C to abort): " _
+    else
+      echo "[bootstrap] Non-interactive run: edit the file, then re-run: ./bootstrap.sh $HOST"
+      exit 0
+    fi
   fi
 fi
 
