@@ -18,6 +18,11 @@
     MISE_ENV = "private";
   };
 
+  # 個人端末のみで使う CLI ツール
+  home.packages = with pkgs; [
+    bitwarden-cli
+  ];
+
   # 個人端末固有の PATH・ログインシェル統合（Obsidian CLI / OrbStack）
   programs.zsh = {
     envExtra = lib.mkAfter ''

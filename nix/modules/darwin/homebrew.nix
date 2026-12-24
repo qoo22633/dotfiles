@@ -31,6 +31,8 @@
       "tableplus"
     ]
     ++ lib.optionals (profile == "private") [
+      # 個人用パスワードマネージャー
+      "bitwarden"
       # 個人用ブラウザ。cask が /opt/homebrew/bin/yab の CLI ラッパーも配置する
       "yab"
     ];
