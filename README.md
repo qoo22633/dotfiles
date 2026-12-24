@@ -22,6 +22,7 @@ mise install                              # 言語ランタイム・最新 AI CL
 git pull
 mise run nix-switch <host>   # Nix 設定・安定 CLI・dotfiles リンクを反映
 mise install                 # mise 側の言語ランタイム・AI CLI を同期
+mise run pi-sync             # 個人端末のみ: Pi パッケージ・初期モデル設定を同期
 nvim -c 'Lazy restore'       # lazy-lock.json の内容にプラグインを揃える
 ```
 
@@ -42,7 +43,8 @@ dotfiles/
 ├── flake.lock                 # Nix inputs のバージョン固定
 ├── bootstrap.sh               # 新規 Mac の初期セットアップスクリプト
 ├── scripts/
-│   └── nix-switch.sh          # --override-input local 付きで darwin-rebuild を実行
+│   ├── nix-switch.sh          # --override-input local 付きで darwin-rebuild を実行
+│   └── pi-sync.sh             # Pi パッケージ（packages.txt）と初期モデル設定を冪等同期
 ├── nix/
 │   ├── local-example/         # 端末ローカル設定（~/.config/dotfiles-local）のテンプレート
 │   ├── hosts/                 # private-macbook / work-macbook / private-macmini
@@ -64,7 +66,7 @@ dotfiles/
 ├── home/
 │   ├── .agents/skills/        # Pi・agy・Claude Code 共通スキル
 │   ├── .claude/               # statusline-command.sh, hooks/daily-log.sh (private のみ)
-│   └── .pi/agent/             # Pi 専用 AGENTS.md, extensions, skills
+│   └── .pi/agent/             # Pi 専用 AGENTS.md, extensions, skills, packages.txt
 ├── .claude/                   # Claude Code のカスタムコマンド・エージェント
 ├── migrations/                # 端末間の移行手順（/dotfiles-migrate で適用）
 └── docs/                      # 詳細ドキュメント

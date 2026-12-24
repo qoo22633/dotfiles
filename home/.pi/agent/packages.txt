@@ -1,0 +1,10 @@
+# Pi ユーザーパッケージ一覧（scripts/pi-sync.sh / mise run pi-sync で導入）
+# 1行1パッケージ。空行と # 以降はコメントとして無視される。
+#
+# パッケージを追加・変更したら:
+#   mise run pi-sync
+
+npm:pi-vim                  # 入力欄の Vim キーバインド
+npm:@nicknisi/pi-artifacts  # HTML プレビュー（/artifacts）
+npm:pi-reload-self          # 拡張のセルフリロード
+npm:pi-advisor@0.3.0        # 別モデル相談（既定は OFF、/advisor で設定）
