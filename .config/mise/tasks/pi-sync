@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Pi のパッケージとデフォルトモデル初期設定を同期する"
+#MISE dir="{{env.HOME}}"
+exec bash "$(dirname "$(readlink -f "$0")")/../../../scripts/pi-sync.sh" "$@"

@@ -104,7 +104,13 @@ if command -v rexdiff >/dev/null 2>&1; then
   rexdiff install
 fi
 
-# 8. Claude Code 本体（ネイティブインストーラー）
+# 8. Pi パッケージとデフォルトモデル初期設定の同期（個人端末のみ・冪等）
+if [[ "$MISE_ENV_VALUE" == "private" ]] && command -v pi >/dev/null 2>&1; then
+  log "Syncing Pi packages and defaults..."
+  "$DOTFILES_DIR/scripts/pi-sync.sh"
+fi
+
+# 9. Claude Code 本体（ネイティブインストーラー）
 if ! command -v claude >/dev/null 2>&1 && [[ ! -x "$HOME/.local/bin/claude" ]]; then
   log "Installing Claude Code (native)..."
   curl -fsSL https://claude.ai/install.sh | bash
@@ -116,6 +122,7 @@ cat <<'EOF'
 Next steps:
   1. Open a new terminal to load the updated shell environment.
   2. Sync Neovim plugins: nvim -c 'Lazy restore'
-  3. (Optional) If using Mac App Store apps (masApps), sign in to the App Store and re-run nix-switch.
-  4. (Optional) For rexweb, follow migrations/2026-12-09-install-rexweb.md.
+  3. (Private only) For Pi, run 'pi' and execute '/login' to authenticate.
+  4. (Optional) If using Mac App Store apps (masApps), sign in to the App Store and re-run nix-switch.
+  5. (Optional) For rexweb, follow migrations/2026-12-09-install-rexweb.md.
 EOF

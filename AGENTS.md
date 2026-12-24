@@ -32,6 +32,7 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
 
 - `flake.nix` / `flake.lock`: `nix-darwin` + `home-manager` のエントリと依存バージョン固定
 - `scripts/nix-switch.sh`: `~/.config/dotfiles-local/flake.nix` を `--override-input local` で注入して `darwin-rebuild` を実行するラッパー（`mise run nix-switch` からも呼べる）
+- `scripts/pi-sync.sh` / `home/.pi/agent/packages.txt`: 個人端末向け Pi ユーザーパッケージと初期デフォルトモデルの冪等同期（`mise run pi-sync` / `bootstrap.sh` から呼ぶ）
 - `nix/local-example/flake.nix`: 端末ローカル非公開設定のテンプレート
 - `nix/modules/darwin/`: `base.nix`, `defaults.nix`, `homebrew.nix`, `laptop.nix`, `desktop.nix`
 - `nix/modules/home/`: `base.nix`, `packages.nix`, `git.nix`, `zsh/`, `dotfiles.nix`, `agents.nix`, `pi.nix`, `profiles/{private,work}.nix`
@@ -64,7 +65,7 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
   - `~/.config/rex/init.lua`（ファイル単位）
   - Claude Code: `~/.claude/statusline-command.sh`, `~/.claude/commands/*.md`, `~/.claude/agents/*.md`（自動検出してファイル単位）。`private` プロファイルのみ `~/.claude/hooks/daily-log.sh` と `~/.claude/settings.json` の `SessionEnd` フック登録（`home.activation` + `jq`）を有効化。
   - 共通 Agent Skills（`nix/modules/home/agents.nix`）: `home/.agents/skills/<name>` を `~/.agents/skills/<name>` と `~/.claude/skills/<name>` にスキル単位でリンク。社用限定スキルは [端末ローカルで管理](docs/nix.md#agent-skills-の配置先)。
-  - pi（`private` プロファイルのみ・`nix/modules/home/pi.nix`）: `~/.pi/agent/AGENTS.md`, `~/.pi/agent/extensions/*`（項目単位）, `~/.pi/agent/skills/<name>`（`SKILL.md` を持つ自作スキル単位）。本体は `.config/mise/config.private.toml` で管理。
+  - pi（`private` プロファイルのみ・`nix/modules/home/pi.nix`）: `~/.pi/agent/AGENTS.md`, `~/.pi/agent/extensions/*`（項目単位）, `~/.pi/agent/skills/<name>`（`SKILL.md` を持つ自作スキル単位）。本体は `.config/mise/config.private.toml`、ユーザーパッケージと初期モデル設定は `home/.pi/agent/packages.txt` + `mise run pi-sync`（`scripts/pi-sync.sh`）で管理。
 
 > **Flakes の注意点**: Nix Flakes は git に追跡されているファイルのみ評価する。新規ファイルを追加したら `git add` してから `nix-switch` を実行すること。
 
