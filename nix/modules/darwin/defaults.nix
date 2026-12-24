@@ -6,6 +6,8 @@
       # キーリピート（最速・最短）
       InitialKeyRepeat = 15;
       KeyRepeat = 2;
+      # 長押しでアクセント候補ではなく連続入力にする
+      ApplePressAndHoldEnabled = false;
 
       # 拡張子を常に表示
       AppleShowAllExtensions = true;
