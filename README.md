@@ -15,7 +15,7 @@ macOS 用の個人開発環境設定。**Nix (`nix-darwin` + `home-manager`)** �
 - 初回は端末ローカル設定 `~/.config/dotfiles-local/flake.nix` を作成して入力待ちになります。別のターミナルで `gitEmail` 等を編集してから Enter を押すと、そのまま `nix-darwin` 適用と `mise install` まで続行します（非公開リポジトリの設定を使う場合は、先に `~/.config/dotfiles-local` をリンクしておきます）
 - 終わったら新しいターミナルを開き、`nvim -c 'Lazy restore'` と（個人端末なら）`pi` の `/login` を済ませます
 
-clone 済みなら `./bootstrap.sh <host>` でも同じ処理を実行できます。手動での個別手順や社用 PC 向けプロキシ対策は `docs/nix.md` を参照してください。
+clone 済みなら `~/ghq/github.com/qoo22633/dotfiles` に移動して `./bootstrap.sh <host>` でも同じ処理を実行できます。手動で進める場合は clone してから `docs/nix.md` の手順に従ってください（社用 PC 向けプロキシ対策も同じページにあります）。
 
 ### 他の端末の更新
 

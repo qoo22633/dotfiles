@@ -50,7 +50,17 @@ macOS のシステム設定・Homebrew Cask・安定 CLI・dotfiles 配置・端
 
 ### 手動でセットアップする場合
 
-#### 1. Homebrew と Determinate Nix をインストールする
+#### 1. リポジトリを clone して移動する
+
+```bash
+mkdir -p ~/ghq/github.com/qoo22633
+git clone https://github.com/qoo22633/dotfiles.git ~/ghq/github.com/qoo22633/dotfiles
+cd ~/ghq/github.com/qoo22633/dotfiles
+```
+
+まっさらな Mac では最初の `git clone` で Xcode Command Line Tools のインストール画面が出ることがあります。別の場所に clone した場合は、後の手順で作成する `~/.config/dotfiles-local/flake.nix` に `dotfilesDir = "<clone 先>";` を追記してください（既定は `~/ghq/github.com/qoo22633/dotfiles`）。
+
+#### 2. Homebrew と Determinate Nix をインストールする
 
 ```bash
 # Homebrew（GUI Cask 用）
@@ -66,7 +76,7 @@ curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix 
 > ssl-cert-file = /path/to/corporate-root-ca.pem
 > ```
 
-#### 2. 端末ローカル設定ファイルを作成する
+#### 3. 端末ローカル設定ファイルを作成する
 
 ```bash
 ./scripts/nix-switch.sh init-local
@@ -83,7 +93,7 @@ ln -s ~/ghq/github.com/<owner>/<private-repo>/<host> ~/.config/dotfiles-local
 
 > **秘密情報は置かない**: `darwinModule` / `homeModule` に書いた値は `/nix/store` に入り、Mac の全ユーザーから読めます。トークン等は `~/.zshrc.local` に置いてください。
 
-#### 3. ビルド検証 → 適用 → `mise install`
+#### 4. ビルド検証 → 適用 → `mise install`
 
 ```bash
 ./scripts/nix-switch.sh build private-macbook   # 適用せずビルドのみ検証
