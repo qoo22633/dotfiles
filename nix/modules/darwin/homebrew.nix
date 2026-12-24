@@ -13,9 +13,9 @@
       upgrade = false;
     };
 
-    taps = [
-      "nikitabobko/tap" # aerospace
-    ];
+    # aerospace は homebrew-cask 本体に入ったため、サードパーティ tap は不要
+    # （untrusted tap として brew に拒否されるのを避ける）
+    taps = [ ];
 
     # 全端末共通の GUI アプリ。端末固有のもの（社用だけのアプリ等）は
     # ~/.config/dotfiles-local/flake.nix の darwinModule に homebrew.casks として書く。
