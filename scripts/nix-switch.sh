@@ -14,7 +14,7 @@ set -euo pipefail
 #   ./scripts/nix-switch.sh build <host>         # OS へ適用せずビルドのみ検証
 #   ./scripts/nix-switch.sh check                # 全ホストの評価チェック
 #
-# host: private-macbook | work-macbook | private-macmini
+# host: private | work
 # ============================================================
 
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
@@ -34,7 +34,7 @@ for nix_bin_dir in "/run/current-system/sw/bin" "/nix/var/nix/profiles/default/b
   fi
 done
 
-VALID_HOSTS=("private-macbook" "work-macbook" "private-macmini")
+VALID_HOSTS=("private" "work")
 
 usage() {
   cat <<'EOF'
@@ -46,9 +46,8 @@ Usage:
   ./scripts/nix-switch.sh check
 
 Hosts:
-  private-macbook
-  work-macbook
-  private-macmini
+  private
+  work
 EOF
 }
 

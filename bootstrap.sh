@@ -12,7 +12,7 @@ set -euo pipefail
 # 使い方:
 #   ./bootstrap.sh <host>
 #   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/qoo22633/dotfiles/main/bootstrap.sh)" -- <host>
-#   host: private-macbook | work-macbook | private-macmini
+#   host: private | work
 #
 # curl から直接実行した場合は、Homebrew と Xcode Command Line Tools（git を含む）を
 # 導入し、~/ghq/github.com/qoo22633/dotfiles に clone してから clone 側の bootstrap.sh を実行する。
@@ -36,14 +36,14 @@ HOST="${1:-}"
 LOCAL_DIR="${DOTFILES_LOCAL_DIR:-$HOME/.config/dotfiles-local}"
 
 case "$HOST" in
-  private-macbook|private-macmini)
+  private)
     MISE_ENV_VALUE="private"
     ;;
-  work-macbook)
+  work)
     MISE_ENV_VALUE="work"
     ;;
   *)
-    echo "Usage: ./bootstrap.sh <private-macbook|work-macbook|private-macmini>" >&2
+    echo "Usage: ./bootstrap.sh <private|work>" >&2
     exit 1
     ;;
 esac

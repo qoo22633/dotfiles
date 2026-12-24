@@ -1,5 +1,5 @@
 
-# 個人端末（private-macbook / private-macmini）だけで有効な追加ルール。
+# 個人端末（private）だけで有効な追加ルール。
 # AeroSpace は設定ファイルを1つしか読まないため、dotfiles.nix が
 # ベースの aerospace.toml の末尾に連結して ~/.config/aerospace/aerospace.toml を生成する。
 

@@ -1,6 +1,6 @@
 { ... }:
 {
-  # 全 Mac（private-macbook / work-macbook / private-macmini）共通の macOS 設定
+  # 全 Mac（private / work）共通の macOS 設定
   system.defaults = {
     NSGlobalDomain = {
       # キーリピート（最速・最短）
@@ -11,6 +11,18 @@
 
       # 拡張子を常に表示
       AppleShowAllExtensions = true;
+
+      # トラックパッドのカーソル速度
+      "com.apple.trackpad.scaling" = 0.875;
+    };
+
+    trackpad = {
+      # タップでクリック
+      Clicking = true;
+      # 2 本指タップ/クリックで副ボタン
+      TrackpadRightClick = true;
+      # 3 本指ドラッグは無効
+      TrackpadThreeFingerDrag = false;
     };
 
     dock = {

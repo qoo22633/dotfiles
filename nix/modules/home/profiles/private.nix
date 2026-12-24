@@ -9,7 +9,7 @@
     ../pi.nix
   ];
 
-  # 個人端末（private-macbook / private-macmini）共通の home-manager 設定。
+  # 個人端末（private）共通の home-manager 設定。
   # Vault パスなどの非公開値は ~/.config/dotfiles-local/flake.nix の homeModule
   # （または ~/.zshrc.local）に置く。
 
@@ -34,7 +34,7 @@
     '';
   };
 
-  # デイリーノートへの作業ログ追記フック（社用端末 work-macbook には配置しない）
+  # デイリーノートへの作業ログ追記フック（社用端末 work には配置しない）
   home.file.".claude/hooks/daily-log.sh".source = self + "/home/.claude/hooks/daily-log.sh";
 
   # OpenBot は Homebrew cask が無いため、未導入の端末にだけ公式 DMG から配置する

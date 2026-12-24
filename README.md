@@ -7,8 +7,8 @@ macOS 用の個人開発環境設定。**Nix (`nix-darwin` + `home-manager`)** �
 まっさらな Mac では、次の1コマンドで Homebrew・Xcode Command Line Tools・Determinate Nix の導入、dotfiles の clone、nix-darwin 適用、mise install までを実行します（途中で sudo パスワードや確認の入力があります）。
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/qoo22633/dotfiles/main/bootstrap.sh)" -- private-macmini
-# host: private-macbook | work-macbook | private-macmini
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/qoo22633/dotfiles/main/bootstrap.sh)" -- private
+# host: private | work
 ```
 
 - リポジトリは `~/ghq/github.com/qoo22633/dotfiles` に clone されます（場所は `DOTFILES_CLONE_DIR` で変更可能。`init-local` が作成する設定に clone 先が書き込まれます）
@@ -32,7 +32,7 @@ Claude Code で `/dotfiles-migrate` を実行すると、未適用のものだ�
 
 ## 役割分担
 
-- **`nix-darwin`（`nix/modules/darwin/`）**: macOS `system.defaults`、Touch ID `sudo`、`jankyborders`、Homebrew Cask（`aerospace`, `rex-app`, `google-chrome`, `slack`, `obsidian`, `raycast` 等。個人端末のみ `bitwarden`, `yab`）、ノート / 据え置き差分
+- **`nix-darwin`（`nix/modules/darwin/`）**: macOS `system.defaults`、Touch ID `sudo`、`jankyborders`、Homebrew Cask（`aerospace`, `rex-app`, `google-chrome`, `slack`, `obsidian`, `raycast` 等。個人端末のみ `bitwarden`, `yab`）
 - **`home-manager`（`nix/modules/home/`）**: 安定 CLI（`git`, `delta`, `mise`, `neovim`, `sheldon`, `fzf`, `zoxide`, `atuin`, `yazi`, `bat`, `fd`, `eza`, `ripgrep`, `ghq`, `lazygit`, `gh`, `pandoc`, `deno`, `jq`。個人端末のみ `bitwarden-cli`）、Zsh、Git、env / alias、dotfiles 配置、`private` / `work` プロファイル差分
 - **`mise`（`.config/mise/`）**: 言語ランタイム（`node`, `python`, `go`, `terraform`）と更新が速い AI 系・独自配布 CLI（`worktrunk`, `vercel`, `sentry-cli`, `gwscli`, `rexdiff`, `leaf`, `mole`。個人端末のみ `pi`, `antigravity-cli`）
 
@@ -40,7 +40,7 @@ Claude Code で `/dotfiles-migrate` を実行すると、未適用のものだ�
 
 ```text
 dotfiles/
-├── flake.nix                  # nix-darwin + home-manager のエントリ（3 ホスト定義）
+├── flake.nix                  # nix-darwin + home-manager のエントリ（2 ホスト定義）
 ├── flake.lock                 # Nix inputs のバージョン固定
 ├── bootstrap.sh               # 新規 Mac の初期セットアップスクリプト
 ├── scripts/
@@ -48,9 +48,9 @@ dotfiles/
 │   └── pi-sync.sh             # Pi パッケージ（packages.txt）と初期モデル設定を冪等同期
 ├── nix/
 │   ├── local-example/         # 端末ローカル設定（~/.config/dotfiles-local）のテンプレート
-│   ├── hosts/                 # private-macbook / work-macbook / private-macmini
+│   ├── hosts/                 # private / work
 │   └── modules/
-│       ├── darwin/            # base, defaults, homebrew, laptop, desktop
+│       ├── darwin/            # base, defaults, homebrew
 │       └── home/              # base, packages, git, zsh/, dotfiles, agents, pi, profiles/
 ├── .config/
 │   ├── nvim/                  # Neovim (LazyVim) ※ out-of-store symlink

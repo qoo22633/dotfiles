@@ -15,13 +15,12 @@ macOS のシステム設定・Homebrew Cask・安定 CLI・dotfiles 配置・端
 - **`mkOutOfStoreSymlink`（編集即時反映・書き込み発生）**: `nvim`（`lazy-lock.json` 書き換え + Lua 即時編集）、`mise`（`tasks/nix-switch` の相対パス解決 + `mise use -g`）
 - **Nix store 管理（`darwin-rebuild --rollback` で巻き戻し可能）**: `aerospace`, `borders`, `lazygit`, `sheldon`, `worktrunk`, `zeno`, `zsh/functions`, `zsh-abbr`, `rex/init.lua`、Claude Code（`commands/*.md`, `agents/*.md`, `statusline-command.sh`）、共通スキル（`~/.agents/skills/*` と `~/.claude/skills/*`）、pi（`AGENTS.md`, `extensions/*`, 専用 `skills/*`）
 
-## ホスト構成（2 軸のモジュール合成）
+## ホスト構成
 
-| ホスト名 | 用途 (`profile`) | 形態 (`formFactor`) | 主な違い |
-|---|---|---|---|
-| `private-macbook` | `private` | `laptop` | MacBook トラックパッド設定 + 個人用（`MISE_ENV=private`, `pi`, OrbStack, Obsidian CLI, `daily-log.sh` フック, yab cask, OpenBot 等） |
-| `work-macbook` | `work` | `laptop` | MacBook トラックパッド設定 + 社用（`MISE_ENV=work`, `DENO_TLS_CA_STORE = "system"` 等、`pi` / `daily-log.sh` 無効） |
-| `private-macmini` | `private` | `desktop` | 据え置き設定（トラックパッド設定なし） + 個人用 |
+| ホスト名 | 用途 (`profile`) | 主な違い |
+|---|---|---|
+| `private` | `private` | 個人用（`MISE_ENV=private`, `pi`, OrbStack, Obsidian CLI, `daily-log.sh` フック, yab cask, OpenBot 等） |
+| `work` | `work` | 社用（`MISE_ENV=work`, `DENO_TLS_CA_STORE = "system"` 等、`pi` / `daily-log.sh` 無効） |
 
 ## 非公開値の扱い（public リポジトリ対応）
 
@@ -39,8 +38,8 @@ macOS のシステム設定・Homebrew Cask・安定 CLI・dotfiles 配置・端
 まっさらな Mac では、次の1コマンドで Homebrew・Xcode Command Line Tools・Determinate Nix の導入、dotfiles の clone、nix-darwin 適用、`mise install`、`rexdiff install`、Claude Code 導入までを実行します。
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/qoo22633/dotfiles/main/bootstrap.sh)" -- private-macmini
-# host: private-macbook | work-macbook | private-macmini
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/qoo22633/dotfiles/main/bootstrap.sh)" -- private
+# host: private | work
 ```
 
 - リポジトリは `~/ghq/github.com/qoo22633/dotfiles` に clone されます（`DOTFILES_CLONE_DIR` で変更可能）。clone 済みなら `./bootstrap.sh <host>` で同じ処理を実行できます
@@ -96,8 +95,8 @@ ln -s ~/ghq/github.com/<owner>/<private-repo>/<host> ~/.config/dotfiles-local
 #### 4. ビルド検証 → 適用 → `mise install`
 
 ```bash
-./scripts/nix-switch.sh build private-macbook   # 適用せずビルドのみ検証
-./scripts/nix-switch.sh private-macbook         # OS・home-manager へ反映
+./scripts/nix-switch.sh build private   # 適用せずビルドのみ検証
+./scripts/nix-switch.sh private         # OS・home-manager へ反映
 mise install                                    # 言語ランタイムと最新 AI CLI を導入
 ```
 
@@ -125,11 +124,11 @@ homeModule = { config, ... }: {
 
 ```bash
 # 変更を反映（mise タスクならどこからでも実行可能）
-./scripts/nix-switch.sh private-macbook
-mise run nix-switch private-macbook
+./scripts/nix-switch.sh private
+mise run nix-switch private
 
 # 反映せずにビルドだけ検証
-./scripts/nix-switch.sh build private-macbook
+./scripts/nix-switch.sh build private
 
 # 全ホストの評価チェック（local-example を使用）
 ./scripts/nix-switch.sh check
