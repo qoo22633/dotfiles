@@ -11,7 +11,9 @@ macOS 用の個人開発環境設定。**Nix (`nix-darwin` + `home-manager`)** �
 # host: private-macbook | work-macbook | private-macmini
 ```
 
-初回は端末ローカル設定 `~/.config/dotfiles-local/flake.nix` を作成したところで一度止まります。`gitEmail` 等を編集して同じコマンドを再実行してください（非公開リポジトリの設定を使う場合は、先に `~/.config/dotfiles-local` をリンクしておきます）。
+- リポジトリは `~/dotfiles` に clone されます（場所は `DOTFILES_CLONE_DIR` で変更可能）
+- 初回は端末ローカル設定 `~/.config/dotfiles-local/flake.nix` を作成したところで一度止まります。`gitEmail` 等を編集して同じコマンドを再実行してください（非公開リポジトリの設定を使う場合は、先に `~/.config/dotfiles-local` をリンクしておきます）
+- 終わったら新しいターミナルを開き、`nvim -c 'Lazy restore'` と（個人端末なら）`pi` の `/login` を済ませます
 
 clone 済みなら `./bootstrap.sh <host>` でも同じ処理を実行できます。手動での個別手順や社用 PC 向けプロキシ対策は `docs/nix.md` を参照してください。
 
@@ -30,9 +32,9 @@ Claude Code で `/dotfiles-migrate` を実行すると、未適用のものだ�
 
 ## 役割分担
 
-- **`nix-darwin`（`nix/modules/darwin/`）**: macOS `system.defaults`、Touch ID `sudo`、`jankyborders`、Homebrew Cask（`aerospace`, `rex-app`）、ノート / 据え置き差分
-- **`home-manager`（`nix/modules/home/`）**: 安定 CLI（`git`, `delta`, `mise`, `neovim`, `sheldon`, `fzf`, `zoxide`, `atuin`, `yazi`, `bat`, `fd`, `eza`, `ripgrep`, `ghq`, `lazygit`, `gh`, `pandoc`, `deno`, `jq`）、Zsh、Git、env / alias、dotfiles 配置、`private` / `work` プロファイル差分
-- **`mise`（`.config/mise/config.toml`）**: 言語ランタイム（`node`, `python`, `go`, `ruby`, `terraform`）と更新が速い AI 系・独自配布 CLI（`pi`, `antigravity-cli`, `worktrunk`, `vercel`, `sentry-cli`, `gwscli`）
+- **`nix-darwin`（`nix/modules/darwin/`）**: macOS `system.defaults`、Touch ID `sudo`、`jankyborders`、Homebrew Cask（`aerospace`, `rex-app`, `google-chrome`, `slack`, `obsidian`, `raycast` 等。個人端末のみ `bitwarden`, `yab`）、ノート / 据え置き差分
+- **`home-manager`（`nix/modules/home/`）**: 安定 CLI（`git`, `delta`, `mise`, `neovim`, `sheldon`, `fzf`, `zoxide`, `atuin`, `yazi`, `bat`, `fd`, `eza`, `ripgrep`, `ghq`, `lazygit`, `gh`, `pandoc`, `deno`, `jq`。個人端末のみ `bitwarden-cli`）、Zsh、Git、env / alias、dotfiles 配置、`private` / `work` プロファイル差分
+- **`mise`（`.config/mise/`）**: 言語ランタイム（`node`, `python`, `go`, `terraform`）と更新が速い AI 系・独自配布 CLI（`worktrunk`, `vercel`, `sentry-cli`, `gwscli`, `rexdiff`, `leaf`, `mole`。個人端末のみ `pi`, `antigravity-cli`）
 
 ## ディレクトリ構成
 
@@ -49,10 +51,10 @@ dotfiles/
 │   ├── hosts/                 # private-macbook / work-macbook / private-macmini
 │   └── modules/
 │       ├── darwin/            # base, defaults, homebrew, laptop, desktop
-│       └── home/              # base, packages, git, zsh/, dotfiles, agents, profiles/
+│       └── home/              # base, packages, git, zsh/, dotfiles, agents, pi, profiles/
 ├── .config/
 │   ├── nvim/                  # Neovim (LazyVim) ※ out-of-store symlink
-│   ├── mise/                  # mise (config.toml, tasks/) ※ out-of-store symlink
+│   ├── mise/                  # mise (config.toml, config.private.toml, tasks/) ※ out-of-store symlink
 │   ├── aerospace/             # AeroSpace ウィンドウマネージャー
 │   ├── borders/               # JankyBorders 設定
 │   ├── lazygit/               # lazygit
@@ -65,8 +67,9 @@ dotfiles/
 ├── home/
 │   ├── .agents/skills/        # Pi・agy・Claude Code 共通スキル
 │   ├── .claude/               # statusline-command.sh, hooks/daily-log.sh (private のみ)
+│   ├── .config/zsh/           # 補完定義
 │   └── .pi/agent/             # Pi 専用 AGENTS.md, extensions, skills, packages.txt
-├── .claude/                   # Claude Code のカスタムコマンド・エージェント
+├── .claude/                   # Claude Code のカスタムコマンド・エージェント・設定
 ├── migrations/                # 端末間の移行手順（/dotfiles-migrate で適用）
 └── docs/                      # 詳細ドキュメント
 ```
