@@ -3,6 +3,9 @@
   inputs,
   config,
   local,
+  profile,
+  pkgs,
+  lib,
   ...
 }:
 let
@@ -20,7 +23,13 @@ in
     "mise".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/.config/mise";
 
     # 静的設定は Nix store 経由で宣言的に管理（darwin-rebuild --rollback で巻き戻し可能）
-    "aerospace".source = self + "/.config/aerospace";
+    # AeroSpace は単一ファイルしか読まないため、private 端末だけ追加ルールを連結する
+    "aerospace/aerospace.toml".source = pkgs.writeText "aerospace.toml" (
+      builtins.readFile (self + "/.config/aerospace/aerospace.toml")
+      + lib.optionalString (profile == "private") (
+        builtins.readFile (self + "/.config/aerospace/aerospace.private.toml")
+      )
+    );
     "borders".source = self + "/.config/borders";
     "lazygit".source = self + "/.config/lazygit";
     "sheldon".source = self + "/.config/sheldon";
