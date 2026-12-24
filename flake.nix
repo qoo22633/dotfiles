@@ -57,8 +57,7 @@
       mkDarwinHost =
         {
           hostname,
-          profile,
-          formFactor,
+          profile ? hostname,
           system ? "aarch64-darwin",
         }:
         nix-darwin.lib.darwinSystem {
@@ -70,14 +69,12 @@
               local
               hostname
               profile
-              formFactor
               ;
           };
           modules = [
             ./nix/modules/darwin/base.nix
             ./nix/modules/darwin/defaults.nix
             ./nix/modules/darwin/homebrew.nix
-            ./nix/modules/darwin/${formFactor}.nix
             ./nix/hosts/${hostname}
             local.darwinModule
 
@@ -93,7 +90,6 @@
                   local
                   hostname
                   profile
-                  formFactor
                   ;
               };
               home-manager.users.${local.username} = {
@@ -109,22 +105,14 @@
     in
     {
       darwinConfigurations = {
-        private-macbook = mkDarwinHost {
-          hostname = "private-macbook";
+        private = mkDarwinHost {
+          hostname = "private";
           profile = "private";
-          formFactor = "laptop";
         };
 
-        work-macbook = mkDarwinHost {
-          hostname = "work-macbook";
+        work = mkDarwinHost {
+          hostname = "work";
           profile = "work";
-          formFactor = "laptop";
-        };
-
-        private-macmini = mkDarwinHost {
-          hostname = "private-macmini";
-          profile = "private";
-          formFactor = "desktop";
         };
       };
     };

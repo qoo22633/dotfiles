@@ -21,7 +21,7 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
 
 ## 主要コンポーネント
 
-- **Nix (`nix-darwin` + `home-manager`)**: macOS 設定・Homebrew Cask・安定 CLI・Zsh・Git・dotfiles 配置・端末別プロファイル（`private-macbook` / `work-macbook` / `private-macmini`）
+- **Nix (`nix-darwin` + `home-manager`)**: macOS 設定・Homebrew Cask・安定 CLI・Zsh・Git・dotfiles 配置・端末別プロファイル（`private` / `work`）
 - **mise**: プロジェクト別言語ランタイムと更新の速い AI 系・独自配布 CLI（`.config/mise/config.toml`）
 - **Zsh**: シェル環境（`nix/modules/home/zsh/`、sheldon、fzf、zoxide、zeno）
 - **Neovim**: LazyVim ベースの設定 + sidekick.nvim による AI CLI 統合（`.config/nvim/`）
@@ -34,7 +34,7 @@ AI エージェント（pi / Claude Code など）向けの共通ドキュメン
 - `scripts/nix-switch.sh`: `~/.config/dotfiles-local/flake.nix` を `--override-input local` で注入して `darwin-rebuild` を実行するラッパー（`mise run nix-switch` からも呼べる）
 - `scripts/pi-sync.sh` / `home/.pi/agent/packages.txt`: 個人端末向け Pi ユーザーパッケージと初期デフォルトモデルの冪等同期（`mise run pi-sync` / `bootstrap.sh` から呼ぶ）
 - `nix/local-example/flake.nix`: 端末ローカル非公開設定のテンプレート
-- `nix/modules/darwin/`: `base.nix`, `defaults.nix`, `homebrew.nix`, `laptop.nix`, `desktop.nix`
+- `nix/modules/darwin/`: `base.nix`, `defaults.nix`, `homebrew.nix`
 - `nix/modules/home/`: `base.nix`, `packages.nix`, `git.nix`, `zsh/`, `dotfiles.nix`, `agents.nix`, `pi.nix`, `profiles/{private,work}.nix`
 - `.config/mise/config.toml` / `config.private.toml`: mise 管理ツール（言語ランタイム & 最新 AI CLI。`MISE_ENV` で `private` / `work` 分離）
 - `.config/nvim/lua/plugins/sidekick.lua`: Neovim から AI CLI（Claude）を開く設定
@@ -146,9 +146,8 @@ nvim -c 'Lazy restore'  # ロックファイルの内容を強制適用して同
 ./scripts/nix-switch.sh check
 
 # OS へ反映せずビルドのみ検証
-./scripts/nix-switch.sh build private-macbook
-./scripts/nix-switch.sh build work-macbook
-./scripts/nix-switch.sh build private-macmini
+./scripts/nix-switch.sh build private
+./scripts/nix-switch.sh build work
 
 # 反映
 ./scripts/nix-switch.sh <host>
